@@ -1,0 +1,24 @@
+{
+  "schema": "build-research-atlas/v1",
+  "compiled_for": "2026-08-10",
+  "source": "atlas.json",
+  "source_sha256": "896053ea17bbf2b1dce0fe271bfdce3ccf47c2390f1096bdb5a8f0ce81a4a44e",
+  "paper_count": 61,
+  "aggregate_total": 61,
+  "outputs": [
+    "index.html",
+    "data/atlas-meta.js",
+    "data/papers-data.js",
+    "data/papers.json",
+    "data/papers.csv",
+    "data/references.bib"
+  ],
+  "output_sha256": {
+    "index.html": "a85a0c5b92f86448eda1eb6e470203e54effa328ada0be8ca043e18061bed661",
+    "data/atlas-meta.js": "e267179e0166920d990009e1c929a2453bf5f860b77bd512923f5df97315258e",
+    "data/papers-data.js": "019232a3e20163babb0a89592ab9daea4748ca5be05afe25df8525c2294de5b2",
+    "data/papers.json": "bc7ec37c1d97dba2e5c9801011aa12615251b80a9f7bacd531d959e08551e28d",
+    "data/papers.csv": "1fe8c42504eed7d02ab606e4f49a9f22c22e56480e0208b774f0b10ffd7573b7",
+    "data/references.bib": "d7e0efb1a330502cd6c28a00a18937ffa0f18792ffc43a30a13b0559c25cbf35"
+  }
+}

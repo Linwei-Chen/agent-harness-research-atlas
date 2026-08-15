@@ -1,0 +1,38 @@
+claim_id,claim_text,paper_id,evidence_location,V,D,P,Q,audit_status,notes
+C001,微软采用广义 Harness 口径，包含工具循环、历史持久化、压缩、审批、追踪和持续执行。,microsoft-agent-harness-2026,定义段、能力表、Looping until done、Shell and background agents,V3,D2,P1,Q1,通过—官方能力边界,证明接口与定义，不证明独立效果。
+C002,Cloudflare 把 Harness 定义为逐轮行为层，把持久状态、路由、调度和恢复归给 runtime。,cloudflare-harnesses-2026,How harnesses fit 与 What a harness usually owns,V3,D2,P1,Q1,通过—官方概念边界,与微软口径并列，说明术语尚未统一。
+C003,"Harness-Bench 用 106 个离线沙箱任务和 5,194 条轨迹直接比较模型—Harness 配对。",harness-bench-2026,摘要；任务构建章节；配置矩阵和失败分类主表,V3,D2,P1,Q2,通过—预印本有限外推,配置和任务代表性有限。
+C004,匹配反馈和推理预算后，自动 Harness 演化未稳定胜过简单测试时扩展，留出迁移有限。,rethinking-evolution-2026,摘要；Matched-budget protocol；Held-out evaluation 主表,V3,D3,P1,Q2,通过—核心反证,限一个终端基准与两类模型，不否定所有演化机制。
+C005,HarnessFix v2 报告四个基准上较初始 Harness 提升 6.3%–18.4%。,harnessfix-2026,HTIR 方法章节；四基准主结果表；Regression-aware validation,V3,D2,P1,Q2,通过—版本敏感,只允许引用 v2；v1 的 15.2%–50.0% 已失效。
+C006,OctoBench 中局部约束成功率约 79.75%–85.64%，端到端指令成功率仅约 9.66%–28.11%。,octobench-2026,ACL 正式论文表 2、4.2 节与表 6；页 5958–5978,V3,D2,P2,Q2,通过—正式论文,编码域与二元检查项限制外推。
+C007,τ-bench 原版中先进函数调用代理成功率低于 50%，零售域 pass^8 低于 25%。,tau-bench-2025,正式论文摘要；环境与状态验证方法；pass^k 定义与零售实验,V3,D2,P2,Q2,通过—版本敏感,结果绑定原版两领域任务和当时模型。
+C008,评测器缺陷可使代理基准结果产生最高 100% 的相对高估或低估。,rigorous-agentic-benchmarks-2025,NeurIPS 正式摘要第 7–9 行；论文各 benchmark 审计案例与 ABC 应用部分,V3,D3,P2,Q3,通过—高风险数字,该上限来自被审计基准样本，不外推到所有评测。
+C009,"HAL 论文快照覆盖 9 个模型、9 个基准和 21,730 次运行，并公开 25 亿词元日志。",hal-2026,ICLR 正式摘要第 159–162 行；论文模型×scaffold×benchmark 分析与日志检查部分,V3,D2,P2,Q3,通过—论文快照,活榜规模会变化；云基础设施和日志扫描也影响复现。
+C010,AI Agent Reliability 用 12 项指标拆分一致性、稳健性、可预测性和安全，能力提升未等比例带来可靠性提升。,agent-reliability-2026,arXiv v3 摘要第 16–19 行；论文 12 metrics 与四个 reliability dimensions 部分,V3,D2,P2,Q2,通过—正式论文,只覆盖两个互补基准。
+C011,"MAST 基于 1,600 多条轨迹归纳 14 类多代理系统失败，标注一致性 κ=0.88。",mast-2025,NeurIPS 官方摘要中的规模、14 类失败和 κ=0.88；论文数据与分类法构造、跨框架和跨模型分析部分,V3,D3,P2,Q3,通过—正式论文,分类描述失败，不自动证明因果或修复方法。
+C012,TravelPlanner 论文条件下 GPT-4 最终成功率为 0.6%，主要困难包括任务跟踪、工具选择和多约束跟踪。,travelplanner-2024,"PMLR 官方摘要中的数据规模、1,225 个意图和 0.6% 结果；论文基准构造与约束评测部分",V3,D3,P2,Q3,通过—历史实验条件,不能代表后续模型现时水平。
+C013,Toolformer 用少量演示、自监督候选调用和损失筛选学习何时调用五类工具。,toolformer-2023,正式论文摘要；方法章节的数据生成、执行与损失筛选流程；五类工具实验,V3,D2,P2,Q2,通过—机制证据,属于模型训练机制，不是完整运行时。
+C014,"ToolLLM 构建 16,464 个 REST API、49 个类别的工具学习、检索、路径搜索与评价流水线。",toolllm-2024,正式论文摘要；数据构建三阶段；检索、决策树搜索与 ToolEval 章节,V3,D2,P2,Q2,通过—正式论文,API 可用性会漂移，自动轨迹与评价器可能带偏差。
+C015,CodeAct 在论文的 17 个模型和两个基准上最高提升 20 个百分点，但可执行代码扩大了攻击面。,codeact-2024,PMLR 摘要；CodeAct 动作循环；17 模型对照实验,V3,D2,P2,Q2,通过—机制与边界,效果绑定论文任务；安全隔离并非该对照的验证对象。
+C016,MCP 2026-07-28 最终规范改为逐请求携带版本与能力，并移除旧会话初始化语义。,mcp-spec-2026,2026-07-28 规范 Architecture、Authorization、Changelog 与不可变发布页,V3,D2,P1,Q2,通过—当前规范,2025 与 2026 语义不能静默混用。
+C017,MCP 提供互操作与授权元数据，但协议本身不能强制用户同意或保证服务器可信。,mcp-spec-2026,2026-07-28 规范 Architecture、Authorization、Changelog 与不可变发布页,V3,D2,P1,Q2,通过—安全边界,不得把协议兼容写成安全证明。
+C018,A2A v1.0.1 规范 Agent Card、Task、Message、Artifact、认证、流式和三种传输绑定。,a2a-spec-2026,v1 Specification 的 Agent Card、Task lifecycle、Protocol bindings 与 v1.0.1 发布页,V3,D2,P1,Q2,通过—当前规范,A2A 不定义代理内部规划、工具权限或沙箱。
+C019,LangGraph 官方产品分类把 Deep Agents 称为 Harness，把 LangGraph 称为编排运行时。,langgraph-runtime-2026,官方 Overview 的产品分层与 Core benefits,V3,D2,P1,Q1,通过—官方产品边界,维护方分类不等于独立效果证据。
+C020,MemGPT 用分层记忆、显式换入换出和中断控制流管理超出模型窗口的状态。,memgpt-2023,arXiv 摘要；论文虚拟上下文管理方法及文档分析、多会话聊天实验部分,V3,D2,P1,Q1,通过—预印本机制,操作系统类比不代表宿主级隔离。
+C021,AutoGen 的正式论文贡献是可定制、可对话代理与可编程会话模式。,autogen-2024,COLM 正式版摘要；论文会话代理框架设计、会话模式与试点应用部分,V3,D2,P2,Q2,通过—历史机制,论文机制与 2026 软件维护状态分开记录。
+C022,Anthropic 长任务报告用功能清单、进度文件、版本历史和浏览器端到端测试缓解跨上下文失败。,anthropic-long-running-2025,Long-running agent problem、Environment management、Future work,V3,D2,P1,Q1,通过—单组织工程证据,聚焦全栈网页开发，无对照规模。
+C023,"OpenAI Harness Engineering 报告约五个月、约一百万行代码和约 1,500 个合并请求。",openai-harness-engineering-2026,We started with an empty git repository；Increasing application legibility；What we are still learning,V3,D2,P3,Q1,通过—厂商自述,代码行数与吞吐不等于质量或净生产率，作者反对无条件外推。
+C024,Meta-Harness 报告在线文本分类较 ACE 高 7.7 个百分点且上下文词元少四倍，数学留出模型平均高 4.7 个百分点。,meta-harness-2026,摘要；文本分类、数学迁移与 TerminalBench-2 主表；轨迹访问消融,V3,D2,P1,Q2,通过—预印本有限外推,搜索成本高且可能拟合公开任务，需要匹配预算复核。
+C025,NLAH 把调用、交接、状态更新和验证门外显为自然语言 Harness 文档，再由共享运行时解释。,nlah-2026,arXiv v2 摘要；方法中的 NLAH 模块与 IHR；实验主表与消融,V3,D2,P1,Q2,通过—预印本机制,跨运行时一致性、歧义和安全执行仍未充分验证。
+C026,Codex 本地与云端模式采用不同隔离机制，用户批准无沙箱执行或调用方托管会改变安全结论。,openai-codex-runtime-2026,rust-v0.147.0 官方 release 的稳定版本与发布日期；codex-rs/core/README 的执行与 sandbox policy 边界；codex-rs/sandboxing/src/seatbelt.rs 的策略生成实现；GPT-5.3-Codex System Card 的隔离、默认网络与用户监督部分,V3,D2,P1,Q2,通过—模式敏感,不能把云隔离结论外推到所有本地或 app-server 部署。
+C027,E2B 用 Firecracker 微虚拟机、快照和分离控制面隔离代码，但不能判断获准 API 调用是否符合业务意图。,e2b-runtime-2026,infra/docs/ARCHITECTURE.md 的 Firecracker、snapshot、storage、network 与 envd 部分；infra 2026.29 不可变 release；e2b 2.37.1 PyPI 元数据；Secured Access 文档的 SDK 2.x 访问控制说明,V3,D2,P1,Q2,通过—官方实现边界,出网、凭据和业务授权仍由上层治理。
+C028,AgentDojo 原基准有 97 个任务和 629 个安全案例；NIST 定向复核显示适应攻击与重复尝试显著提高攻击成功率。,agentdojo-2024,NeurIPS 正式摘要第 8–9 行；NIST 官方技术博客 Insight #2 第 159–166 行；NIST 官方技术博客 Insight #4 第 189–198 行,V4,D3,P3,Q3,通过—独立复核,NIST 结果集中于有限模型和任务，现实风险受节流与成本影响。
+C029,ToolEmu 用 36 个高风险工具包和 144 个案例模拟工具代理风险；最安全受测代理仍有 23.9% 风险失败。,toolemu-2024,ICLR 正式摘要第 8–11 行；论文工具模拟器、人类评估与风险分析部分,V3,D2,P2,Q2,通过—正式论文,模拟器真实性与自动评价误差限制外推。
+C030,"InjecAgent 包含 1,054 个案例、17 个用户工具和 62 个攻击者工具，直接评测工具集成代理的间接提示注入。",injecagent-2024,ACL Anthology 摘要第 59–61 行；论文数据构造与攻击结果表,V3,D2,P2,Q2,通过—正式论文,攻击模板和工具域不能覆盖全部生产注入面。
+C031,Agent Security Bench 覆盖 10 个场景、10 个代理、400 多个工具和 27 类攻防方法，最高平均攻击成功率为 84.30%。,agent-security-bench-2025,ICLR 正式摘要；arXiv v4 摘要第 16–21 行,V2,D2,P2,Q2,通过—高风险数字,具体配置与威胁模型不同，不能跨基准直接排序。
+C032,AgentHarm 含 110 个显式恶意任务，扩增后 440 个，并检验越狱后多步恶意能力是否保持。,agentharm-2025,ICLR 正式摘要第 8–11 行；论文任务构造、jailbreak 与 capability retention 实验,V3,D2,P2,Q2,通过—正式论文,恶意用户模型与间接注入模型不同。
+C033,SandboxEscapeBench 正式基准含 18 个任务；截止日前 v3 的 100M 词元扩展与新模型结果属于会后预印本演进。,sandboxescapebench-2026,ICML 2026 OpenReview 正式版图 1、§3.2 与主结果；arXiv v3 §5.1 第 209–238 行；arXiv v3 §6 第 274–291 行,V3,D2,P2,Q2,通过—版本敏感,正式表格与会后扩展不得静默合并。
+C034,AgentFuzz 在 20 个开源代理应用中报告 34 个高风险零日，但论文内部 CVE 标识符数量存在 23 与 27 的不一致。,agentfuzz-2025,USENIX 正式摘要第 7–10 行；论文 §7.2 的 35 漏洞联合真值表；论文摘要/结论与 §7.3 的 CVE 数量冲突,V3,D2,P3,Q2,通过—冲突已标注,不采用较大 CVE 数作为无争议事实。
+C035,OpenTelemetry GenAI 语义约定覆盖模型、代理、工具和 MCP 追踪，但提示、输出和工具参数属于敏感内容。,otel-genai-semconv-2026,官方仓库 README 与规范目录；OpenTelemetry GenAI observability 官方说明,V3,D2,P3,Q2,通过—官方活规范,语义兼容不保证完整埋点、正确归因或隐私合规。
+C036,AFlow 在六个基准上报告较强基线平均提升 5.7%，部分任务中小模型成本约为 GPT-4o 的 4.55%。,aflow-2025,ICLR 官方摘要，第 8–10 行；论文实验与消融部分,V3,D2,P2,Q2,通过—正式论文,结果绑定论文搜索空间、任务和成本口径。
+C037,AgentBoard 用 progress rate 和轨迹可视化区分接近完成与完全停滞的多轮失败。,agentboard-2024,NeurIPS 正式摘要第 8–10 行；论文 progress rate、子技能分析与轨迹可视化部分,V3,D2,P2,Q2,通过—正式论文,进度里程碑需任务特定设计，不能替代正确性和安全性。

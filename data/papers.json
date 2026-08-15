@@ -1,0 +1,4498 @@
+{
+  "meta": {
+    "domain": "Agent Harness",
+    "title": "Agent Harness研究地图",
+    "subtitle": "从控制循环到生产运行层：可审计、可下钻的系统研究地图",
+    "updated": "2026-08-10",
+    "audience": "研究人员与具备基础背景的专业读者",
+    "scope_note": "覆盖从塑造代理运行语义的奠基工作，到 2026-08-10 可核验的论文、官方规范、运行时、框架、基准和安全研究；核心边界是模型之上、应用之下，使代理可执行、可组合、可控制、可观测和可恢复的系统层。纯模型训练、纯提示技巧、通用工作流与无方法细节的营销材料不纳入。",
+    "axis_label": "工程成熟阶段",
+    "overview": "Agent Harness 不是单个库，而是把基础模型变成可行动系统的一组控制与基础设施机制。地图按七个互斥的主要贡献路线组织，并以从机制抽象到生产或标准化的四阶段展示证据与工程演进；出版状态、阅读优先级和证据质量另行标注，不能由成熟阶段推导。",
+    "coverage_level": "L2",
+    "language": "zh-CN"
+  },
+  "routes": [
+    {
+      "id": "control-orchestration",
+      "label": "控制循环与编排",
+      "short": "控制编排",
+      "description": "决定何时调用模型、执行动作、处理反馈、重试、停止，以及如何用图或工作流表达长程任务。",
+      "question": "主要贡献是否改变代理逐轮决策、任务生命周期或工作流控制语义？",
+      "color": "#205B6F",
+      "text_color": "#174655",
+      "order": 0,
+      "angle": -90.0
+    },
+    {
+      "id": "tools-interoperability",
+      "label": "工具接口与互操作",
+      "short": "工具协议",
+      "description": "定义模型到工具、代理到资源及跨实现能力暴露的接口、协议、发现与调用契约。",
+      "question": "主要贡献是否让工具、资源或外部能力可以被一致发现、描述、调用和替换？",
+      "color": "#9A5A35",
+      "text_color": "#744329",
+      "order": 1,
+      "angle": -38.571
+    },
+    {
+      "id": "context-memory",
+      "label": "上下文、状态与记忆",
+      "short": "状态记忆",
+      "description": "管理有限上下文、会话状态、外部记忆、压缩、恢复与跨轮经验，使长时执行可持续。",
+      "question": "主要贡献是否改变运行时保存、选择、压缩、检索或恢复代理状态的方式？",
+      "color": "#596B3D",
+      "text_color": "#43522F",
+      "order": 2,
+      "angle": 12.857
+    },
+    {
+      "id": "runtime-execution",
+      "label": "运行时、执行与沙箱",
+      "short": "运行沙箱",
+      "description": "提供调度、持久化、检查点、资源隔离、代码或计算机执行环境，以及可恢复的副作用边界。",
+      "question": "主要贡献是否改变代理在哪里执行、如何隔离、调度、暂停、恢复或管理资源？",
+      "color": "#705784",
+      "text_color": "#554264",
+      "order": 3,
+      "angle": 64.286
+    },
+    {
+      "id": "multi-agent",
+      "label": "多代理协作",
+      "short": "多代理",
+      "description": "规定代理间角色、消息、委派、共享工件、并发调度和跨框架协作语义。",
+      "question": "主要贡献是否解决多个代理如何发现彼此、分工、通信、协调或汇总？",
+      "color": "#A14D63",
+      "text_color": "#79394A",
+      "order": 4,
+      "angle": 115.714
+    },
+    {
+      "id": "evaluation-observability",
+      "label": "评测与可观测性",
+      "short": "评测观测",
+      "description": "把运行轨迹、工具调用、成本、错误与最终结果转化为可比较、可调试和可回归的证据。",
+      "question": "主要贡献是否让 harness 的行为、失败或改动效果能够被测量、追踪和复现？",
+      "color": "#2C6F70",
+      "text_color": "#215354",
+      "order": 5,
+      "angle": 167.143
+    },
+    {
+      "id": "safety-governance",
+      "label": "安全与治理",
+      "short": "安全治理",
+      "description": "在提示注入、越权工具调用、持久化污染和高风险副作用下实施权限、策略、审批与审计。",
+      "question": "主要贡献是否建立或检验代理动作的信任边界、权限模型、策略执行或人类监督？",
+      "color": "#8B6633",
+      "text_color": "#684D27",
+      "order": 6,
+      "angle": 218.571
+    }
+  ],
+  "levels": [
+    {
+      "id": 0,
+      "label": "机制抽象与组件",
+      "short": "M0",
+      "description": "提出控制模式、接口或单项机制；通常在受控任务或概念验证中展示。",
+      "order": 0,
+      "radius": 88.0
+    },
+    {
+      "id": 1,
+      "label": "可运行集成系统",
+      "short": "M1",
+      "description": "把多项机制集成为可复现原型、框架或运行时，并提供可执行实现。",
+      "order": 1,
+      "radius": 154.0
+    },
+    {
+      "id": 2,
+      "label": "跨任务与对抗验证",
+      "short": "M2",
+      "description": "在多任务、多环境、基准或对抗条件下比较系统行为，重点回答泛化、失败和安全边界。",
+      "order": 2,
+      "radius": 220.0
+    },
+    {
+      "id": 3,
+      "label": "生产部署与标准化",
+      "short": "M3",
+      "description": "进入持续维护的工程平台、开放规范或真实部署；此阶段表示工程采用，不自动等于高质量因果证据。",
+      "order": 3,
+      "radius": 286.0
+    }
+  ],
+  "papers": [
+    {
+      "id": "critic-2024",
+      "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+      "title_local": "CRITIC：借助工具交互式批评实现大模型自纠",
+      "short_title": "CRITIC",
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "tools-interoperability",
+        "evaluation-observability"
+      ],
+      "level": 0,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "用搜索、代码执行等外部工具检查候选输出，再把工具反馈接入迭代修订循环。",
+      "problem": "模型用自身知识检查自身输出时与生成者共享盲点，纯语言自评缺乏可核验的外部证据。",
+      "mechanism": "先生成候选输出，再调用适合的工具验证局部属性，依据工具反馈修订并按停止条件重复。",
+      "mechanism_steps": [
+        "模型产生候选答案或程序",
+        "Harness 调用搜索、解释器或其他检查工具",
+        "工具结果形成可读批评反馈",
+        "模型依据反馈修订输出并决定是否继续"
+      ],
+      "evidence": [
+        "ICLR 官方摘要明确描述从初始输出出发，与工具交互验证文本局部属性，再依据反馈渐进修订。",
+        "论文评估覆盖自由形式问答、数学程序合成和毒性降低，并报告工具交互批评带来一致改进。"
+      ],
+      "limitations": [
+        "工具只能验证其覆盖的属性，搜索或分类器本身也可能错误。",
+        "反复修订增加成本，并可能损伤原本正确的内容。"
+      ],
+      "implications": [
+        "要求 Harness 提供检查工具路由、执行结果、修订次数和停止策略。",
+        "把候选、检查、修订变成可观察的控制子协议。"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/fef126561bbf9d4467dbb8d27334b8fe-Abstract-Conference.html",
+      "source_note": "T1 一手来源；已核验 ICLR 正式页、官方摘要、工具交互批评方法与三类任务实验。证据支持论文任务中的工具反馈自纠，不等于形式正确或任意工具输出可信。",
+      "authors": [
+        "Zhibin Gou",
+        "Zhihong Shao",
+        "Yeyun Gong",
+        "Yelong Shen",
+        "Yujiu Yang",
+        "Nan Duan",
+        "Weizhu Chen"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 官方摘要",
+        "论文工具交互式批评方法与三类任务实验部分"
+      ],
+      "related_ids": [
+        "react-2023",
+        "reflexion-2023",
+        "lats-2024"
+      ],
+      "relevance_rank": 31
+    },
+    {
+      "id": "react-2023",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "title_local": "ReAct：协同语言模型中的推理与行动",
+      "short_title": "ReAct",
+      "year": 2023,
+      "venue": "ICLR 2023",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "tools-interoperability"
+      ],
+      "level": 0,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以推理、动作和环境观察的交错序列确立语言代理的最小在线控制循环。",
+      "problem": "单独生成推理文本不能改变环境，只执行动作又难以维护和更新计划；代理需要把内部推理与外部反馈纳入同一运行轨迹。",
+      "mechanism": "模型生成推理与任务动作，Harness 执行动作并把环境观察追加到下一轮上下文，循环至完成。",
+      "mechanism_steps": [
+        "模型依据任务和已有轨迹生成推理痕迹",
+        "模型输出任务动作，Harness 调用外部环境或知识源",
+        "环境观察被追加到下一轮模型输入",
+        "模型结合新观察更新计划，直至答案或终止动作"
+      ],
+      "evidence": [
+        "官方摘要明确说明推理痕迹用于诱导、跟踪和更新行动计划，动作则从外部知识源或环境取得新信息。",
+        "论文在 HotpotQA、FEVER、ALFWorld 和 WebShop 上覆盖知识推理与交互式决策两类场景。"
+      ],
+      "limitations": [
+        "流程状态主要隐含在自然语言轨迹中，没有显式合法转移、幂等或恢复语义。",
+        "长轨迹会持续占用上下文，真实世界不可逆副作用也未被处理。"
+      ],
+      "implications": [
+        "为 Agent Harness 定义 reason、action、observation 三类核心运行事件。",
+        "其线性循环成为反思、工具批评、树搜索和状态机工作流的共同基线。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=WE_vluYUL-X",
+      "source_note": "T1 一手来源；以 ICLR 2023 OpenReview 正式页和论文全文核验。证据支持论文任务中的交错控制结构，不外推为生产副作用安全保证。",
+      "authors": [
+        "Shunyu Yao",
+        "Jeffrey Zhao",
+        "Dian Yu",
+        "Nan Du",
+        "Izhak Shafran",
+        "Karthik Narasimhan",
+        "Yuan Cao"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "OpenReview 官方摘要",
+        "论文 ReAct 方法部分及知识推理、交互决策实验部分"
+      ],
+      "related_ids": [
+        "reflexion-2023",
+        "critic-2024",
+        "lats-2024",
+        "stateflow-2024"
+      ],
+      "relevance_rank": 2
+    },
+    {
+      "id": "nlah-2026",
+      "title": "Natural-Language Agent Harnesses",
+      "title_local": "自然语言代理 Harness",
+      "short_title": "NLAH",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "context-memory",
+        "tools-interoperability",
+        "evaluation-observability"
+      ],
+      "level": 1,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "把埋在控制代码里的 Harness 政策外显为可编辑自然语言契约，再由共享运行时解释执行。",
+      "problem": "控制逻辑通常与代码紧耦合，难以检查、迁移、比较和消融。",
+      "mechanism": "NLAH 文档描述调用、交接、状态更新、验证门和工件契约，Intelligent Harness Runtime 将其解释成真实运行。",
+      "mechanism_steps": [
+        "编写自然语言 Harness 文档",
+        "运行时解析模块与契约",
+        "执行调用、交接和状态更新",
+        "验证工件并记录轨迹"
+      ],
+      "evidence": [
+        "论文在编码、终端和计算机使用基准上报告与代码或提示实现相近的任务结果，同时静态政策更短。",
+        "模块化自然语言表示允许对 Harness 组件做显式消融。"
+      ],
+      "limitations": [
+        "仍是预印本；结果依赖共享解释运行时，语言歧义、跨运行时一致性和安全执行尚未充分验证。"
+      ],
+      "implications": [
+        "Harness 可以从偶然胶水代码变成可审计、可交换的研究对象，但需要形式化解析与一致性测试。"
+      ],
+      "authors": [
+        "Linyue Pan",
+        "Lexiao Zou",
+        "Shuo Guo",
+        "Jingchen Ni",
+        "Hai-Tao Zheng"
+      ],
+      "paper_url": "https://arxiv.org/abs/2603.25723",
+      "doi": "10.48550/arXiv.2603.25723",
+      "source_note": "arXiv v2 预印本；相关机制和跨任务结果已核对正文，未将其视作同行评议。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "arXiv v2 摘要；方法中的 NLAH 模块与 IHR；实验主表与消融"
+      ],
+      "relevance_rank": 4
+    },
+    {
+      "id": "stateflow-2024",
+      "title": "StateFlow: Enhancing LLM Task-Solving through State-Driven Workflows",
+      "title_local": "StateFlow：以状态驱动工作流增强大模型任务求解",
+      "short_title": "StateFlow",
+      "year": 2024,
+      "venue": "COLM 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "context-memory",
+        "runtime-execution"
+      ],
+      "level": 1,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把过程进度、状态内动作与合法转移外显为状态机，减少模型隐式跟踪流程的责任。",
+      "problem": "单提示循环要求模型同时判断当前流程状态、下一步与子任务内容，状态判断难以追踪和控制。",
+      "mechanism": "以显式状态和转移图接地过程，每个状态执行局部模型或工具动作，再由规则或模型在受约束的转移中推进。",
+      "mechanism_steps": [
+        "开发者定义过程状态与状态转移",
+        "进入状态后执行局部模型调用或外部工具动作",
+        "启发式规则或模型在允许范围内选择下一状态",
+        "Harness 持久化状态并推进至终止状态"
+      ],
+      "evidence": [
+        "OpenReview 官方摘要明确分离过程接地和状态内子任务求解。",
+        "相对 ReAct，摘要报告 InterCode SQL 与 ALFWorld 成功率分别提高 13% 和 28%，成本分别约为其五分之一和三分之一。"
+      ],
+      "limitations": [
+        "状态图需要领域设计，错误图会固化错误流程。",
+        "开放任务难以预枚举状态，让模型决定转移仍可能误路由。"
+      ],
+      "implications": [
+        "把当前进度、合法下一步和终止条件从文本轨迹移到可检查的运行时对象。",
+        "为持久化游标、转移守卫和状态内工具权限提供直接设计依据。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=3nTbuygoop",
+      "source_note": "T1 一手来源；核验 COLM 2024 OpenReview 正式页和论文相关正文。实验支持两项交互基准，不证明所有开放任务都适合有限状态图。",
+      "authors": [
+        "Yiran Wu",
+        "Tianwei Yue",
+        "Shaokun Zhang",
+        "Chi Wang",
+        "Qingyun Wu"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "OpenReview 官方摘要",
+        "论文引言、StateFlow 方法部分及 InterCode SQL、ALFWorld 结果"
+      ],
+      "related_ids": [
+        "react-2023",
+        "reflexion-2023",
+        "lats-2024"
+      ],
+      "relevance_rank": 5
+    },
+    {
+      "id": "harnessx-2026",
+      "title": "HarnessX: A Composable, Adaptive, and Evolvable Agent Harness Foundry",
+      "title_local": "HarnessX：可组合、自适应且可演化的代理 Harness 工场",
+      "short_title": "HarnessX",
+      "year": 2026,
+      "venue": "arXiv preprint, cs.AI",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "runtime-execution",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "bridge",
+      "evidence_level": "C",
+      "elevator": "把提示、工具、记忆、控制、观测与沙箱表示为可组合类型化原语，并用执行轨迹驱动 harness 自适应与演化。",
+      "problem": "现有 harness 多为手工且静态的整体，每个模型或任务都需重新搭脚手架，执行轨迹也很少转化为系统化改进。",
+      "mechanism": "HarnessX 分离 ModelConfig 与 HarnessConfig，以类型化 processor 和替换代数组合 harness；AEGIS 从轨迹与奖励中提出、验证并保留配置更新，同时把运行经验反馈给 harness 与模型训练。",
+      "mechanism_steps": [
+        "将工具、记忆、控制、观测和沙箱声明为类型化原语",
+        "通过组合与替换算子装配候选 HarnessConfig",
+        "在任务基准中执行候选并收集轨迹与奖励",
+        "AEGIS 根据反馈提出和筛选 harness 变更",
+        "保留有效配置并把轨迹转成后续演化或训练信号"
+      ],
+      "evidence": [
+        "arXiv v3 给出类型化组合、替换代数与轨迹驱动 AEGIS，并在 ALFWorld、GAIA、WebShop、tau3-Bench 和 SWE-bench Verified 上评估 15 个配置。",
+        "官方代码仓库截至截止日已公开，但没有 GitHub release tag；arXiv 摘要仍保留代码将在未来发布的表述，形成可审计的版本漂移。"
+      ],
+      "limitations": [
+        "尚未同行评议且无稳定软件 release，五个基准和作者自报结果不能证明生产权限、可靠性或跨组织泛化。",
+        "依据基准奖励自动演化可能过拟合，轨迹反馈也可能放大评测泄漏或错误归因。"
+      ],
+      "implications": [
+        "首次把 harness 本身系统化为可组合、可优化的一等对象，而非固定实验脚手架。",
+        "为研究 harness 结构搜索、版本治理和模型—运行时共同演化提出直接对象。"
+      ],
+      "paper_url": "https://arxiv.org/abs/2606.14249",
+      "pdf_url": "https://arxiv.org/pdf/2606.14249",
+      "code_url": "https://github.com/Darwin-Agent/HarnessX",
+      "authors": [
+        "Tingyang Chen",
+        "Shuo Lu",
+        "Kang Zhao",
+        "Weicheng Meng",
+        "Hanlin Teng",
+        "Tianhao Li",
+        "Chao Li",
+        "Xule Liu",
+        "Jian Liang",
+        "Zhizhong Zhang",
+        "Yuan Xie",
+        "Heng Qu",
+        "Kun Shao",
+        "Jian Luan"
+      ],
+      "doi": "10.48550/arXiv.2606.14249",
+      "work_family_id": "harnessx-agent-harness-foundry",
+      "version_note": "arXiv v1 提交于 2026-06-12，当前 v3 修订于 2026-07-23；代码仓库已出现但无正式 release tag。doi 是 arXiv DataCite DOI，不是会议 DOI。",
+      "source_note": "T1 一手来源；以 arXiv v3 正文、官方元数据和作者仓库核验。保留为前沿桥接条目是因为其类型化组合与演化机制不可替代，不把自报基准增益升级为生产证据。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "arXiv v3 摘要与 Harness Foundry 总体架构",
+        "类型化 primitives、substitution algebra 与 AEGIS 方法章节",
+        "五个基准、15 个配置的实验主表与消融",
+        "arXiv Submission history 与 GitHub Releases 空列表"
+      ],
+      "related_ids": [
+        "openhands-2025",
+        "swe-agent-rex-2024",
+        "aohp-2026"
+      ],
+      "relevance_rank": 14
+    },
+    {
+      "id": "meta-harness-2026",
+      "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+      "title_local": "Meta-Harness：端到端优化模型 Harness",
+      "short_title": "Meta-Harness",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "context-memory",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "让外层代理读取所有候选代码、分数和原始轨迹，在文件系统中搜索新的 Harness 代码。",
+      "problem": "手工 Harness 难扩展，文本优化器又会把历史反馈过度压缩，丢失对代码修改关键的轨迹证据。",
+      "mechanism": "候选 Harness 运行后把源码、评分和轨迹写入文件系统；提议代理读取完整历史并生成下一份代码，再在任务上评分。",
+      "mechanism_steps": [
+        "执行候选 Harness",
+        "保存代码、分数和原始轨迹",
+        "提议代理读取历史",
+        "生成并评估新候选"
+      ],
+      "evidence": [
+        "在线文本分类较 ACE 提升 7.7 个百分点，同时上下文令牌少四倍。",
+        "一个发现的数学 Harness 在 200 道竞赛级题目和五个留出模型上平均提升 4.7 个百分点；编码任务也报告超过手工基线。"
+      ],
+      "limitations": [
+        "预印本且搜索成本高；候选可能对公开任务过拟合，模型和任务外迁移仍需匹配预算的独立复核。"
+      ],
+      "implications": [
+        "原始轨迹比压缩摘要更适合 Harness 搜索，但自动优化必须与简单测试时采样在同反馈预算下比较。"
+      ],
+      "authors": [
+        "Yoonho Lee",
+        "Roshen Nair",
+        "Qizheng Zhang",
+        "Kangwook Lee",
+        "Omar Khattab",
+        "Chelsea Finn"
+      ],
+      "paper_url": "https://arxiv.org/abs/2603.28052",
+      "doi": "10.48550/arXiv.2603.28052",
+      "source_note": "arXiv v1 预印本；数字定位到论文主表，外部反证由 Rethinking Harness Evolution 并列。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "摘要；文本分类、数学迁移与 TerminalBench-2 主表；轨迹访问消融"
+      ],
+      "relevance_rank": 7
+    },
+    {
+      "id": "aflow-2025",
+      "title": "AFlow: Automating Agentic Workflow Generation",
+      "title_local": "AFlow：自动生成代理工作流",
+      "short_title": "AFlow",
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把代码化代理工作流视为搜索空间，用执行反馈自动修改控制图。",
+      "problem": "人工设计工作流成本高，已有优化器又依赖手工初始结构，难以系统探索节点与边的组合。",
+      "mechanism": "以调用模型的代码节点和边表示工作流，再由蒙特卡洛树搜索结合执行反馈和树形经验迭代修改代码。",
+      "mechanism_steps": [
+        "编码工作流图",
+        "执行并评分候选",
+        "树搜索选择修改方向",
+        "改写代码并回填经验"
+      ],
+      "evidence": [
+        "ICLR 官方摘要报告六个基准上较强基线平均提升 5.7%。",
+        "论文报告部分任务中小模型以 GPT-4o 约 4.55% 的推理费用取得更高结果。"
+      ],
+      "limitations": [
+        "搜索本身消耗额外执行预算，六个基准不能证明开放任务上的泛化；工作流与基础模型贡献仍可能混杂。"
+      ],
+      "implications": [
+        "Harness 控制图可被当作可执行程序搜索，但公平比较必须匹配搜索反馈和总推理预算。"
+      ],
+      "authors": [
+        "Jiayi Zhang",
+        "Jinyu Xiang",
+        "Zhaoyang Yu",
+        "Fengwei Teng",
+        "XiongHui Chen",
+        "Jiaqi Chen",
+        "Mingchen Zhuge",
+        "Xin Cheng",
+        "Sirui Hong",
+        "Jinlin Wang",
+        "Bingnan Zheng",
+        "Bang Liu",
+        "Yuyu Luo",
+        "Chenglin Wu"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html",
+      "code_url": "https://github.com/geekan/MetaGPT",
+      "source_note": "ICLR 2025 正式论文页；数字来自官方摘要，工作流搜索的预算边界在详情中保留。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 官方摘要，第 8–10 行；论文实验与消融部分"
+      ],
+      "relevance_rank": 28
+    },
+    {
+      "id": "lats-2024",
+      "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+      "title_local": "语言代理树搜索：统一语言模型的推理、行动与规划",
+      "short_title": "LATS",
+      "year": 2024,
+      "venue": "ICML 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把语言模型价值估计、自反思和环境反馈纳入蒙特卡洛树搜索，允许分支比较与回溯。",
+      "problem": "线性动作轨迹早期走错后通常只能继续或重启，缺少比较多个候选、评分和回溯的控制器。",
+      "mechanism": "模型扩展动作节点，环境返回观察，价值函数与反思评估节点，蒙特卡洛树搜索在预算内选择和回溯。",
+      "mechanism_steps": [
+        "模型为当前节点提出动作候选",
+        "环境执行动作并返回观察，形成子节点",
+        "语言模型价值函数和自反思评估节点",
+        "蒙特卡洛树搜索选择或回溯分支",
+        "成功或预算耗尽时返回最佳轨迹"
+      ],
+      "evidence": [
+        "PMLR 官方摘要报告 HumanEval pass@1 为 92.7%。",
+        "同一摘要报告 WebShop 平均分 75.9，并说明评估还覆盖交互问答、网页导航和数学。"
+      ],
+      "limitations": [
+        "多分支显著放大模型与环境调用成本。",
+        "价值估计仍可能偏差，真实不可逆副作用不能靠树回溯撤销。"
+      ],
+      "implications": [
+        "把线性事件循环提升为带节点、父子关系、评分、回溯和预算的搜索运行时。",
+        "为并行候选、轨迹选择和成本观测提供直接学术依据。"
+      ],
+      "paper_url": "https://proceedings.mlr.press/v235/zhou24r.html",
+      "source_note": "T1 一手来源；已核验 ICML 2024 PMLR 正式页、官方摘要、蒙特卡洛树搜索、价值函数与自反思方法。结果限定于论文模型与基准，不代表真实环境可以安全撤销动作。",
+      "authors": [
+        "Andy Zhou",
+        "Kai Yan",
+        "Michal Shlapentokh-Rothman",
+        "Haohan Wang",
+        "Yu-Xiong Wang"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "PMLR 官方摘要中的机制说明及 92.7、75.9 结果",
+        "论文蒙特卡洛树搜索、价值函数和自反思方法部分"
+      ],
+      "related_ids": [
+        "react-2023",
+        "critic-2024",
+        "stateflow-2024",
+        "travelplanner-2024"
+      ],
+      "relevance_rank": 17
+    },
+    {
+      "id": "openai-agents-sdk-2026",
+      "title": "OpenAI Agents SDK",
+      "title_local": "OpenAI Agents SDK",
+      "short_title": "Agents SDK",
+      "year": 2026,
+      "venue": "OpenAI 官方文档",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "control-orchestration",
+      "routes": [
+        "control-orchestration",
+        "tools-interoperability",
+        "context-memory",
+        "runtime-execution",
+        "multi-agent",
+        "safety-governance",
+        "evaluation-observability"
+      ],
+      "level": 3,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "用代理、工具或交接、护栏三个小原语包住循环，并整合会话、沙箱、人工介入和追踪。",
+      "problem": "应用需要可定制但不必自行维护每轮工具调度、状态、交接与追踪的生产运行层。",
+      "mechanism": "Runner 管理模型轮次和工具执行；代理携带指令与工具，可将代理作为工具或交接目标，并在输入、输出及工具边界运行护栏。",
+      "mechanism_steps": [
+        "配置代理与工具",
+        "Runner 推进内置循环",
+        "执行工具或交接代理",
+        "保存会话并产生追踪",
+        "完成、中断或人工恢复"
+      ],
+      "evidence": [
+        "官方文档列出内置循环、函数工具、MCP、交接、护栏、会话、人工介入和追踪。",
+        "现行文档还提供带清单、权限、快照和可恢复会话的沙箱代理。"
+      ],
+      "limitations": [
+        "官方功能文档证明接口存在，不证明这些默认值在独立基准上优于其他 Harness；版本变化快。"
+      ],
+      "implications": [
+        "代表以少量组合原语覆盖完整 Harness 的工程路线，也说明运行时托管与自行拥有循环之间可分层选择。"
+      ],
+      "authors": [
+        "OpenAI"
+      ],
+      "paper_url": "https://openai.github.io/openai-agents-python/",
+      "code_url": "https://github.com/openai/openai-agents-python",
+      "source_note": "截止日现行官方文档快照；整个 SDK 按一个版本族计数。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "官方首页 Why use the Agents SDK 与 API 导航"
+      ],
+      "relevance_rank": 55
+    },
+    {
+      "id": "toolformer-2023",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "title_local": "Toolformer：语言模型自监督学习工具调用",
+      "short_title": "Toolformer",
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "tools-interoperability",
+      "routes": [
+        "tools-interoperability",
+        "control-orchestration"
+      ],
+      "level": 0,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "用少量 API 演示自动构造并筛选工具调用样本，让模型学习何时调用、传什么参数以及如何吸收结果。",
+      "problem": "语言模型会生成文本，却不能稳定判断何时把计算、检索、翻译或日历查询委托给外部工具。",
+      "mechanism": "模型从少量演示生成候选 API 调用，用调用结果对后续词元损失的改善筛选样本，再微调为能在生成过程中自主插入工具调用的模型。",
+      "mechanism_steps": [
+        "用少量演示生成候选调用",
+        "执行 API 并插入结果",
+        "按语言模型损失改善筛选",
+        "微调模型并在推理时触发工具"
+      ],
+      "evidence": [
+        "NeurIPS 正式论文在计算器、问答、搜索、翻译和日历五类工具上展示自监督数据构造与下游零样本改进。"
+      ],
+      "limitations": [
+        "核心贡献是模型训练方法，不是完整 Harness；工具集合小且接口预先固定，未处理授权、沙箱、动态发现、长任务状态或恶意返回。"
+      ],
+      "implications": [
+        "工具触发策略可以部分内化到模型，但执行边界、权限和恢复仍必须由 Harness 提供。"
+      ],
+      "authors": [
+        "Timo Schick",
+        "Jane Dwivedi-Yu",
+        "Roberto Dessi",
+        "Roberta Raileanu",
+        "Maria Lomeli",
+        "Eric Hambro",
+        "Luke Zettlemoyer",
+        "Nicola Cancedda",
+        "Thomas Scialom"
+      ],
+      "paper_url": "https://proceedings.neurips.cc/paper/2023/hash/d842425e4bf79ba039352da0f658a906-Abstract-Conference.html",
+      "source_note": "以 NeurIPS 2023 正式论文页为一手入口；作为工具调用机制谱系，不把训练增益外推为运行时安全或生产可靠性。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "正式论文摘要；方法章节的数据生成、执行与损失筛选流程；五类工具实验"
+      ],
+      "relevance_rank": 58
+    },
+    {
+      "id": "codeact-2024",
+      "title": "Executable Code Actions Elicit Better LLM Agents",
+      "title_local": "CodeAct：以可执行代码统一代理动作",
+      "short_title": "CodeAct",
+      "year": 2024,
+      "venue": "ICML 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "tools-interoperability",
+      "routes": [
+        "tools-interoperability",
+        "runtime-execution",
+        "control-orchestration",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "B",
+      "elevator": "让模型生成可执行 Python 作为统一动作语言，在解释器反馈后继续组合工具和自我调试。",
+      "problem": "预定义 JSON 或文本动作空间难以组合多个工具，也限制循环、条件、变量和动态修改。",
+      "mechanism": "代理把 Python 代码发送到解释器，获得环境观察后修改先前动作或生成后续代码；同一动作空间可调用库、API 与计算资源。",
+      "mechanism_steps": [
+        "模型生成代码动作",
+        "解释器执行并返回观察",
+        "模型根据结果调试或组合调用",
+        "输出任务结果"
+      ],
+      "evidence": [
+        "ICML 正式论文在 17 个模型、API-Bank 与新建基准上比较动作形式，报告 CodeAct 的成功率最高提升 20 个百分点。"
+      ],
+      "limitations": [
+        "执行任意代码会显著扩大攻击面；论文比较动作表达力而非安全隔离，结果也受解释器、库版本、任务与基础模型影响。"
+      ],
+      "implications": [
+        "代码是高表达力工具接口，但只有与受限运行时、网络和凭据策略结合时才构成可部署 Harness。"
+      ],
+      "authors": [
+        "Xingyao Wang",
+        "Yangyi Chen",
+        "Lifan Yuan",
+        "Yizhe Zhang",
+        "Yunzhu Li",
+        "Hao Peng",
+        "Heng Ji"
+      ],
+      "paper_url": "https://proceedings.mlr.press/v235/wang24h.html",
+      "source_note": "以 PMLR 的 ICML 2024 正式论文页为一手入口；效果数字绑定论文任务和模型，不作当前产品排名。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "PMLR 摘要；CodeAct 动作循环；17 模型对照实验"
+      ],
+      "relevance_rank": 57
+    },
+    {
+      "id": "toolllm-2024",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "title_local": "ToolLLM：面向大规模真实 API 的工具学习框架",
+      "short_title": "ToolLLM",
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "tools-interoperability",
+      "routes": [
+        "tools-interoperability",
+        "control-orchestration",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "把 16,464 个真实 REST API 的收集、指令生成、调用路径搜索、检索和评价组合为工具学习流水线。",
+      "problem": "固定少量工具无法覆盖真实 API 长尾，模型还需要在大目录中选择工具、组合调用并评价完成结果。",
+      "mechanism": "ToolBench 从 RapidAPI 收集接口并自动生成单工具与多工具任务，深度优先决策树搜索调用路径；ToolLLaMA 结合神经 API 检索器执行，ToolEval 自动评价。",
+      "mechanism_steps": [
+        "收集并规范化 API",
+        "生成工具任务与调用路径",
+        "训练模型并检索候选 API",
+        "搜索执行路径并自动评价"
+      ],
+      "evidence": [
+        "ICLR 正式论文报告 16,464 个 REST API、49 个类别，并在未见 API 与分布外数据上评估训练模型。"
+      ],
+      "limitations": [
+        "它主要研究数据、训练与搜索，不提供稳定协议或权限边界；第三方 API 会漂移，自动生成轨迹和 ToolEval 可能带入教师与评价偏差。"
+      ],
+      "implications": [
+        "大工具面需要目录检索和路径搜索，但 Harness 必须额外记录 API 版本、可用性、成本、凭据与副作用。"
+      ],
+      "authors": [
+        "Yujia Qin",
+        "Shihao Liang",
+        "Yining Ye",
+        "Kunlun Zhu",
+        "Lan Yan",
+        "Yaxi Lu",
+        "Yankai Lin",
+        "Xin Cong",
+        "Xiangru Tang",
+        "Bill Qian",
+        "Sihan Zhao",
+        "Lauren Hong",
+        "Runchu Tian",
+        "Ruobing Xie",
+        "Jie Zhou",
+        "Mark Gerstein",
+        "Dahai Li",
+        "Zhiyuan Liu",
+        "Maosong Sun"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/28e50ee5b72e90b50e7196fde8ea260e-Abstract-Conference.html",
+      "source_note": "以 ICLR 2024 正式论文页为准；规模数字属于论文构建时快照，不代表截止日所有 API 仍可访问。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "正式论文摘要；数据构建三阶段；检索、决策树搜索与 ToolEval 章节"
+      ],
+      "relevance_rank": 60
+    },
+    {
+      "id": "mcp-spec-2026",
+      "title": "Model Context Protocol Specification 2026-07-28",
+      "title_local": "模型上下文协议规范 2026-07-28",
+      "short_title": "MCP",
+      "year": 2026,
+      "venue": "Model Context Protocol / Agentic AI Foundation",
+      "status": "official-report",
+      "source_type": "standard",
+      "primary_route": "tools-interoperability",
+      "routes": [
+        "tools-interoperability",
+        "context-memory",
+        "safety-governance"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "B",
+      "elevator": "为模型应用发现和调用工具、资源与提示建立开放客户端—服务器契约。",
+      "problem": "每个代理与数据源、工具和提示之间都使用私有适配器，导致能力发现、权限提示与替换成本碎片化。",
+      "mechanism": "主机把每个 MCP 客户端与一个服务器绑定；服务器声明工具、资源和提示。2026-07-28 最终规范改为逐请求携带协议版本与能力，并用 OAuth 2.1 子集约束 HTTP 授权。",
+      "mechanism_steps": [
+        "主机绑定客户端与服务器",
+        "服务器列出工具、资源或提示",
+        "请求携带协议版本、能力与授权上下文",
+        "返回结构化结果并记录错误"
+      ],
+      "evidence": [
+        "官方最终规范明确区分工具、资源、提示及各自控制归属，并规定逐请求版本、能力和 HTTP 授权接口。",
+        "2026-07-28 发布页与变更记录明确该版本由候选版转为最终版，并移除旧的会话初始化语义。"
+      ],
+      "limitations": [
+        "协议只提供互操作原语，不能自行强制用户同意，也不自动保证服务器可信、最小权限或返回内容免受提示注入；2025 会话模型与 2026 无状态模型不可静默混用。"
+      ],
+      "implications": [
+        "工具层正从框架专用函数调用转向开放协议，但 Harness 仍需实现同意、授权、审计和结果隔离。"
+      ],
+      "authors": [
+        "Model Context Protocol Contributors"
+      ],
+      "paper_url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "project_url": "https://modelcontextprotocol.io/",
+      "source_note": "以 2026-07-28 日期化最终规范和不可变发布页为截止日入口；2025 规范只作为历史版本族。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "2026-07-28 规范 Architecture、Authorization、Changelog 与不可变发布页"
+      ],
+      "relevance_rank": 22
+    },
+    {
+      "id": "reflexion-2023",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "title_local": "Reflexion：以语言强化学习驱动语言代理",
+      "short_title": "Reflexion",
+      "year": 2023,
+      "venue": "NeurIPS 2023",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration"
+      ],
+      "level": 0,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把任务反馈转成语言反思并写入情景记忆，使代理在不更新权重的情况下跨尝试改进。",
+      "problem": "标准动作循环即使收到失败信号，也不会把失败原因转成后续尝试可复用的状态，容易重复同类错误。",
+      "mechanism": "Actor 产生轨迹，Evaluator 提供结果反馈，反思模块生成语言教训并写入情景记忆，下一次尝试检索这些教训。",
+      "mechanism_steps": [
+        "Actor 执行任务轨迹",
+        "Evaluator 根据环境结果或测试生成反馈",
+        "反思模块把轨迹与反馈转成语言化教训",
+        "教训进入情景记忆并影响后续尝试"
+      ],
+      "evidence": [
+        "NeurIPS 官方摘要报告方法覆盖顺序决策、编程和语言推理任务。",
+        "官方摘要报告 HumanEval pass@1 为 91%，并与其中列出的 GPT-4 80% 结果比较。"
+      ],
+      "limitations": [
+        "反思由模型生成，可能错误归因并把偶然经验固化。",
+        "论文没有给出生产级记忆冲突、淘汰、来源真实性或长期污染治理。"
+      ],
+      "implications": [
+        "把反馈、反思文本、记忆写入和下一轮检索定义成可实现的跨尝试接口。",
+        "说明失败后更新的可以是运行时上下文，而不必立即更新模型权重。"
+      ],
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html",
+      "source_note": "T1 一手来源；核验 NeurIPS 正式页和论文全文。91% 数字仅指论文 HumanEval 设置，不证明语言反思普遍真实或稳健。",
+      "authors": [
+        "Noah Shinn",
+        "Federico Cassano",
+        "Ashwin Gopinath",
+        "Karthik Narasimhan",
+        "Shunyu Yao"
+      ],
+      "doi": "10.52202/075280-0377",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "NeurIPS 官方摘要",
+        "论文 Reflexion 框架图、方法部分与 HumanEval 实验部分"
+      ],
+      "related_ids": [
+        "react-2023",
+        "stateflow-2024",
+        "ace-context-engineering-2026"
+      ],
+      "relevance_rank": 8
+    },
+    {
+      "id": "voyager-2024",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "title_local": "Voyager：由大语言模型驱动的开放式具身代理",
+      "short_title": "Voyager",
+      "year": 2024,
+      "venue": "TMLR 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration",
+        "tools-interoperability"
+      ],
+      "level": 1,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "将成功经验写成可检索、可组合、可执行的代码技能，形成持续增长的技能记忆。",
+      "problem": "开放世界代理需要持续获得新能力，保存完整对话既昂贵，也不能把成功经验转成可复用行为模块。",
+      "mechanism": "自动课程提出目标，模型生成代码技能，环境错误和自验证驱动修订，成功技能写入持久库并供后续检索组合。",
+      "mechanism_steps": [
+        "自动课程根据能力和环境提出探索目标",
+        "模型生成可执行代码技能",
+        "环境反馈、执行错误和自验证驱动修订",
+        "成功技能写入持久库并在新任务中检索组合"
+      ],
+      "evidence": [
+        "TMLR 正式版摘要报告相对基线获得 3.3 倍更多独特物品、探索距离 2.3 倍，并使关键里程碑最高加快 15.3 倍。",
+        "论文展示技能库在新的 Minecraft 世界中用于从零解决新任务。"
+      ],
+      "limitations": [
+        "主要证据来自 Minecraft 与 GPT-4 设置。",
+        "自动生成可执行代码存在安全风险，技能迁移不等于跨领域可靠性。"
+      ],
+      "implications": [
+        "把记忆条目提升为带描述、代码和验证状态的可执行资产。",
+        "提示 Harness 需要技能版本、依赖、检索和执行隔离接口。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=ehfRiF0R3a",
+      "source_note": "T1 一手来源；已核验 TMLR 正式版摘要、技能库迁移与 Minecraft 实验及作者项目。数字使用正式版的 3.3 倍结果，仅适用于论文 Minecraft 设置。",
+      "authors": [
+        "Guanzhi Wang",
+        "Yuqi Xie",
+        "Yunfan Jiang",
+        "Ajay Mandlekar",
+        "Chaowei Xiao",
+        "Yuke Zhu",
+        "Linxi Fan",
+        "Anima Anandkumar"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "TMLR 正式版摘要",
+        "论文图 1、技能库迁移与 Minecraft 实验部分"
+      ],
+      "related_ids": [
+        "generative-agents-2023",
+        "memgpt-2023",
+        "ace-context-engineering-2026"
+      ],
+      "relevance_rank": 26
+    },
+    {
+      "id": "generative-agents-2023",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "title_local": "生成式代理：人类行为的交互式模拟",
+      "short_title": "Generative Agents",
+      "year": 2023,
+      "venue": "UIST 2023",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "multi-agent",
+        "control-orchestration"
+      ],
+      "level": 1,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以完整事件流、动态检索、高层反思和计划构成长时行为状态闭环。",
+      "problem": "只依据当前提示行动的角色难以保持跨时间一致性，也不能从大量经历形成高层认识和未来计划。",
+      "mechanism": "观察写入记忆流，系统按相关性、近期性和重要性检索，生成高层反思，再据此形成并调整计划。",
+      "mechanism_steps": [
+        "把观察按时间写入完整记忆流",
+        "按相关性、近期性和重要性检索经历",
+        "将多条经历综合为高层反思并写回",
+        "依据记忆与反思生成计划并随新观察调整"
+      ],
+      "evidence": [
+        "ACM 官方摘要说明系统保存完整经历记录、综合高层反思并动态检索以规划行为。",
+        "论文构建 25 个代理的沙箱，并通过消融表明观察、计划和反思都对行为可信度有重要贡献。"
+      ],
+      "limitations": [
+        "主要终点是社会模拟中的行为可信度，不是任务正确率。",
+        "模型生成的记忆和反思可能错误，论文未提供长期来源治理或隐私保证。"
+      ],
+      "implications": [
+        "要求区分原始事件、派生反思和未来计划三种生命周期不同的状态。",
+        "为记忆检索评分、反思触发和计划更新提供早期集成范式。"
+      ],
+      "paper_url": "https://doi.org/10.1145/3586183.3606763",
+      "source_note": "T1 一手来源；已核验 ACM UIST 正式页、摘要、代理架构与观察—计划—反思消融。证据限于社会模拟可信度，不支持生产长期记忆的事实准确性。",
+      "authors": [
+        "Joon Sung Park",
+        "Joseph O'Brien",
+        "Carrie Jun Cai",
+        "Meredith Ringel Morris",
+        "Percy Liang",
+        "Michael S. Bernstein"
+      ],
+      "doi": "10.1145/3586183.3606763",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ACM 官方摘要",
+        "论文代理架构与观察、计划、反思消融部分"
+      ],
+      "related_ids": [
+        "voyager-2024",
+        "memgpt-2023",
+        "hiagent-2025",
+        "ace-context-engineering-2026"
+      ],
+      "relevance_rank": 23
+    },
+    {
+      "id": "memgpt-2023",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "title_local": "MemGPT：迈向作为操作系统的大语言模型",
+      "short_title": "MemGPT",
+      "year": 2023,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "runtime-execution",
+        "control-orchestration"
+      ],
+      "level": 1,
+      "tier": "bridge",
+      "evidence_level": "C",
+      "elevator": "借鉴虚拟内存，用分层存储、换入换出和中断控制突破固定上下文窗口。",
+      "problem": "固定上下文窗口无法容纳长期对话或大型文档，简单截断会丢失状态，全部拼接又超出预算。",
+      "mechanism": "把活跃上下文视为有限主存，把外部存储视为慢速记忆，通过函数调用迁移信息并用中断管理控制流。",
+      "mechanism_steps": [
+        "区分有限的活跃上下文与更大的外部记忆",
+        "通过函数调用换入、换出或检索信息",
+        "用中断式控制流触发记忆管理",
+        "按需为多会话对话或文档分析重建当前上下文"
+      ],
+      "evidence": [
+        "arXiv 摘要直接描述虚拟上下文管理、分层记忆和中断控制流。",
+        "论文在超长文档分析与多会话聊天两个场景展示超出模型窗口的状态管理。"
+      ],
+      "limitations": [
+        "截至研究截止日仍按预印本处理，缺少正式同行评议支持。",
+        "自动换出可能丢失关键事实，外部记忆也会积累错误或污染。"
+      ],
+      "implications": [
+        "把上下文窗口视为运行时管理的缓存，而非被动聊天历史。",
+        "为记忆层级、迁移函数和中断事件提供操作系统式抽象。"
+      ],
+      "paper_url": "https://arxiv.org/abs/2310.08560",
+      "source_note": "T1 一手预印本；已核验 arXiv 元数据、摘要、虚拟上下文方法及文档分析与多会话聊天实验。可支持可运行设计与论文场景演示，不能承担同行评议级普适性能或生产耐久性结论。",
+      "authors": [
+        "Charles Packer",
+        "Sarah Wooders",
+        "Kevin Lin",
+        "Vivian Fang",
+        "Shishir G. Patil",
+        "Ion Stoica",
+        "Joseph E. Gonzalez"
+      ],
+      "doi": "10.48550/arXiv.2310.08560",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "arXiv 摘要",
+        "论文虚拟上下文管理方法及文档分析、多会话聊天实验部分"
+      ],
+      "related_ids": [
+        "generative-agents-2023",
+        "voyager-2024",
+        "hiagent-2025",
+        "context-folding-2026"
+      ],
+      "relevance_rank": 42
+    },
+    {
+      "id": "ace-context-engineering-2026",
+      "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
+      "title_local": "代理式上下文工程：为自我改进语言模型演化上下文",
+      "short_title": "ACE",
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把上下文作为持续演化的策略手册，并将轨迹生成、经验反思和增量整理分工。",
+      "problem": "端到端重写提示或记忆容易产生简短偏置和上下文坍塌，新总结可能突然抹除已积累的策略知识。",
+      "mechanism": "Generator 产生轨迹，Reflector 提炼成败教训，Curator 生成局部差分并以轻量逻辑合并进结构化策略手册。",
+      "mechanism_steps": [
+        "Generator 依据当前上下文产生任务轨迹",
+        "Reflector 从成功、失败和执行反馈中提炼教训",
+        "Curator 生成局部、结构化的上下文差分",
+        "轻量逻辑合并差分，后续任务读取演化后的策略手册"
+      ],
+      "evidence": [
+        "ICLR 正式论文第 3 节明确分离 Generator、Reflector 和 Curator，并以增量差分替代整体重写。",
+        "论文报告复杂代理任务平均提升 10.6%，金融领域任务提升 8.6%，并跨多种模型评估。"
+      ],
+      "limitations": [
+        "AppWorld 和金融任务仍是有限域，多角色更新增加调用成本。",
+        "错误教训可能被长期保留，增量机制本身不保证来源真实或安全。"
+      ],
+      "implications": [
+        "要求保存上下文版本、更新来源、经验教训和合并记录。",
+        "把上下文工程从静态拼接转为受反馈驱动的运行时更新政策。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=eC4ygDs02R",
+      "source_note": "T1 一手来源；核验 ICLR 2026 正式版全文和作者官方项目。结果支持论文任务中的增量上下文政策，不证明手册条目都正确。",
+      "authors": [
+        "Qizheng Zhang",
+        "Changran Hu",
+        "Shubhangi Upasani",
+        "Boyuan Ma",
+        "Fenglu Hong",
+        "Vamsidhar Kamanuru",
+        "Jay Rainton",
+        "Chen Wu",
+        "Mengmeng Ji",
+        "Hanchen Li",
+        "Urmish Thakker",
+        "James Zou",
+        "Kunle Olukotun"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 2026 正式版第 3 节及图 4",
+        "论文第 4.6 节上下文质量分析和第 4.7 节增量更新效率分析"
+      ],
+      "related_ids": [
+        "reflexion-2023",
+        "generative-agents-2023",
+        "hiagent-2025",
+        "context-folding-2026"
+      ],
+      "relevance_rank": 13
+    },
+    {
+      "id": "memo-harness-2026",
+      "title": "MemoHarness: Agent Harnesses That Learn from Experience",
+      "title_local": "MemoHarness：从经验学习的代理 Harness",
+      "short_title": "MemoHarness",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "把 Harness 拆成六个可编辑维度，以逐例诊断和全局模式两层经验为新任务适配控制策略。",
+      "problem": "固定全局 Harness 无法根据任务差异调整，而既有自动优化多依赖测试时搜索或标签反馈。",
+      "mechanism": "执行后保存逐例诊断并蒸馏全局模式；新样本检索相关经验，在没有测试标签和额外搜索的条件下修改六个控制维度。",
+      "mechanism_steps": [
+        "运行并诊断案例",
+        "写入逐例与全局经验库",
+        "为新任务检索经验",
+        "适配 Harness 并执行"
+      ],
+      "evidence": [
+        "论文在终端、代码生成和分析推理基准上报告优于固定 Harness，并展示对未见套件和基础模型的选择性迁移。"
+      ],
+      "limitations": [
+        "预印本；作者明确把更广统计稳健性和各组件归因留作后续研究，经验也可能携带错误或任务泄漏。"
+      ],
+      "implications": [
+        "Harness 经验可成为测试时适配资产，但必须记录来源、适用范围、缓存成本和污染传播。"
+      ],
+      "authors": [
+        "Yue Huang",
+        "Wenjie Wang",
+        "Han Bao",
+        "Yuchen Ma",
+        "Xiaonan Luo",
+        "Yi Nian",
+        "Haomin Zhuang",
+        "Zheyuan Liu",
+        "Yue Zhao",
+        "Xiangliang Zhang"
+      ],
+      "paper_url": "https://arxiv.org/abs/2607.14159",
+      "doi": "10.48550/arXiv.2607.14159",
+      "source_note": "arXiv v1 预印本；结果按作者摘要和正文实验表述，未提升为正式证据。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "摘要；六维 Harness 定义；跨套件与跨模型迁移表"
+      ],
+      "relevance_rank": 19
+    },
+    {
+      "id": "context-folding-2026",
+      "title": "Scaling Long-Horizon Agent via Context Folding",
+      "title_local": "通过上下文折叠扩展长时程代理",
+      "short_title": "Context Folding",
+      "year": 2026,
+      "venue": "ICML 2026",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration",
+        "runtime-execution"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "允许代理创建局部子轨迹，完成后折叠中间步骤并把摘要返回主轨迹。",
+      "problem": "线性累积全部交互历史限制长时程代理，固定周期摘要又会打断当前工作并压掉局部细节。",
+      "mechanism": "主轨迹分支出独立子轨迹处理局部任务，完成后仅将摘要和结果返回；FoldGRPO 训练何时分支、返回和折叠。",
+      "mechanism_steps": [
+        "主轨迹识别局部子任务并创建分支",
+        "子任务在独立活跃上下文中推进",
+        "完成后把中间步骤折叠为结果摘要",
+        "主轨迹接收摘要并继续执行",
+        "FoldGRPO 以过程奖励训练分支和折叠政策"
+      ],
+      "evidence": [
+        "OpenReview 官方摘要称活跃上下文最高缩小十倍，并显著优于受同等上下文长度约束的模型。",
+        "作者官方结果报告 32K 活跃上下文下 BrowseComp-Plus 为 62.0%、SWE-Bench Verified 为 58.0%。"
+      ],
+      "limitations": [
+        "主要验证集中在检索和软件工程两类任务，且依赖专门强化学习。",
+        "折叠摘要可能丢失证据，活跃上下文更小也不代表总计算量更低。"
+      ],
+      "implications": [
+        "引入子轨迹句柄、父子上下文、返回值和折叠摘要等结构化运行对象。",
+        "为上下文层的调用栈和局部任务隔离提供直接机制。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=lNRgWoGfYg",
+      "source_note": "T1 一手来源；核验 ICML 2026 OpenReview 正式页、论文全文和作者结果页。62.0%、58.0% 仅适用于论文模型与两个基准。",
+      "authors": [
+        "Weiwei Sun",
+        "Miao Lu",
+        "Zhan Ling",
+        "Kang Liu",
+        "Xuesong Yao",
+        "Yiming Yang",
+        "Jiecao Chen"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "OpenReview 官方摘要",
+        "论文 Context Folding、FoldGRPO 方法部分及作者项目 Results 表"
+      ],
+      "related_ids": [
+        "memgpt-2023",
+        "hiagent-2025",
+        "ace-context-engineering-2026",
+        "lats-2024"
+      ],
+      "relevance_rank": 29
+    },
+    {
+      "id": "hiagent-2025",
+      "title": "HiAgent: Hierarchical Working Memory Management for Solving Long-Horizon Agent Tasks with Large Language Model",
+      "title_local": "HiAgent：面向长时程代理任务的层级工作记忆管理",
+      "short_title": "HiAgent",
+      "year": 2025,
+      "venue": "ACL 2025",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以子目标作为工作记忆块，完成后用关键观察摘要替换详细轨迹。",
+      "problem": "长任务不断追加动作与观察会使当前子目标被历史噪声淹没，模型难以维持层级计划。",
+      "mechanism": "先形成子目标，执行当前子目标时保留详细轨迹，完成后压缩为摘要，只让后续调用携带高层计划、摘要和当前局部轨迹。",
+      "mechanism_steps": [
+        "把高层任务分解为子目标记忆块",
+        "执行当前子目标时保留详细动作和观察",
+        "子目标完成后以关键观察摘要替换详细轨迹",
+        "后续调用组合高层计划、完成摘要与当前局部轨迹"
+      ],
+      "evidence": [
+        "ACL 官方摘要报告在五项长时程任务上成功率约为基线两倍。",
+        "同一摘要报告完成任务所需平均步数减少 3.8 步。"
+      ],
+      "limitations": [
+        "摘要可能删除后来才显得重要的证据。",
+        "跨任务长期记忆不是其重点，结果也依赖子目标分解质量。"
+      ],
+      "implications": [
+        "给出工作记忆块创建、活跃、完成和压缩的运行时生命周期。",
+        "把上下文构造从全部历史拼接改为按子目标选择状态。"
+      ],
+      "paper_url": "https://aclanthology.org/2025.acl-long.1575/",
+      "source_note": "T1 一手来源；已核验 ACL Anthology 正式页、摘要、层级工作记忆方法与五项长时程任务实验。证据覆盖五项论文任务，不证明摘要无损或跨会话知识可长期治理。",
+      "authors": [
+        "Mengkang Hu",
+        "Tianxing Chen",
+        "Qiguang Chen",
+        "Yao Mu",
+        "Wenqi Shao",
+        "Ping Luo"
+      ],
+      "doi": "10.18653/v1/2025.acl-long.1575",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ACL Anthology 官方摘要",
+        "论文层级工作记忆方法与五项长时程任务实验部分"
+      ],
+      "related_ids": [
+        "generative-agents-2023",
+        "memgpt-2023",
+        "ace-context-engineering-2026",
+        "context-folding-2026"
+      ],
+      "relevance_rank": 33
+    },
+    {
+      "id": "agents-md-2025",
+      "title": "AGENTS.md",
+      "title_local": "AGENTS.md 仓库代理指南格式",
+      "short_title": "AGENTS.md",
+      "year": 2025,
+      "venue": "Agentic AI Foundation",
+      "status": "official-report",
+      "source_type": "standard",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "tools-interoperability",
+        "safety-governance"
+      ],
+      "level": 3,
+      "tier": "background",
+      "evidence_level": "C",
+      "elevator": "为代码代理提供可预测的仓库内上下文和操作指令入口。",
+      "problem": "项目规则散落在人工文档和会话中，不同代码代理难以找到一致、可版本控制的运行说明。",
+      "mechanism": "仓库用固定文件名提供开发环境、测试和合并请求等指令；Harness 在任务开始时发现并注入相关说明。",
+      "mechanism_steps": [
+        "在仓库放置指南文件",
+        "Harness 发现项目说明",
+        "按任务加载相关规则",
+        "执行并用项目测试验证"
+      ],
+      "evidence": [
+        "官方仓库把它定义为面向代码代理的简单开放格式和可预测上下文位置。",
+        "2025-12 项目进入 Linux Foundation 下的 Agentic AI Foundation。"
+      ],
+      "limitations": [
+        "格式本身不验证内容新鲜度、正确性或安全性；不同工具的层级覆盖和冲突解析仍需实现约定。"
+      ],
+      "implications": [
+        "仓库内版本化上下文正在成为 Harness 的可移植输入契约，但必须配套检查、所有权和渐进加载。"
+      ],
+      "authors": [
+        "AGENTS.md Contributors"
+      ],
+      "paper_url": "https://github.com/agentsmd/agents.md",
+      "project_url": "https://agents.md/",
+      "source_note": "官方项目仓库与 Linux Foundation 治理公告交叉核验；不以仓库热度作为效果证据。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D1",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "官方仓库 README；AAIF 创始项目公告"
+      ],
+      "relevance_rank": 61
+    },
+    {
+      "id": "anthropic-long-running-2025",
+      "title": "Effective harnesses for long-running agents",
+      "title_local": "长时运行代理的有效 Harness",
+      "short_title": "Long-running Harness",
+      "year": 2025,
+      "venue": "Anthropic Engineering",
+      "status": "official-report",
+      "source_type": "engineering-report",
+      "primary_route": "context-memory",
+      "routes": [
+        "context-memory",
+        "control-orchestration",
+        "runtime-execution",
+        "evaluation-observability"
+      ],
+      "level": 3,
+      "tier": "bridge",
+      "evidence_level": "C",
+      "elevator": "用初始化会话、增量执行会话和版本化文件工件把工作跨多个上下文窗口接力。",
+      "problem": "压缩不能完整传递跨会话状态，代理会一次做得过多、留下半成品或过早宣布完成。",
+      "mechanism": "初始化代理创建功能清单、启动脚本、进度文件和初始版本；后续代理每次只推进一项，先验证现状，结束时提交代码和进度。",
+      "mechanism_steps": [
+        "初始化结构化任务环境",
+        "读取进度与版本历史",
+        "单项增量实现",
+        "端到端验证",
+        "提交干净状态与接力说明"
+      ],
+      "evidence": [
+        "官方报告记录四类具体失败，并说明结构化功能清单、进度文件、版本历史和浏览器端到端测试如何缓解。"
+      ],
+      "limitations": [
+        "单组织经验且优化目标是全栈网页应用；没有对照规模或跨领域验证，作者也把多代理是否更好列为开放问题。"
+      ],
+      "implications": [
+        "跨上下文连续性依赖外部可核查工件和结束门，而不仅是更长窗口或自动摘要。"
+      ],
+      "authors": [
+        "Justin Young",
+        "Anthropic"
+      ],
+      "paper_url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "source_note": "2025-11-26 官方工程报告；用于生产模式与失败边界，不作为独立因果实验。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "Long-running agent problem、Environment management、Future work"
+      ],
+      "relevance_rank": 47
+    },
+    {
+      "id": "k8s-agent-sandbox-2026",
+      "title": "Kubernetes Agent Sandbox",
+      "title_local": "Kubernetes Agent Sandbox：代理沙箱生命周期编排",
+      "short_title": "Agent Sandbox",
+      "year": 2026,
+      "venue": "Kubernetes SIGs",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "safety-governance"
+      ],
+      "level": 1,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以 Kubernetes CRD 表达代理环境的模板、认领、预热、稳定身份、休眠与恢复，同时把低层隔离交给可替换运行时。",
+      "problem": "原生 Pod 生命周期不能直接表达按需代理沙箱的预热池、租用关系、稳定存储与跨暂停恢复。",
+      "mechanism": "Sandbox、SandboxTemplate、SandboxClaim 与 SandboxWarmPool 四类 CRD 描述环境模板、认领和预热，控制器维持身份与存储并支持 hibernate/resume；底层可选择 runc、gVisor 或 Kata 等运行时。",
+      "mechanism_steps": [
+        "用 SandboxTemplate 声明可复用执行环境",
+        "WarmPool 预创建实例以降低代理启动延迟",
+        "SandboxClaim 把具体任务绑定到沙箱及稳定存储",
+        "控制器管理运行、休眠、恢复和回收生命周期"
+      ],
+      "evidence": [
+        "官方文档分别定义四类 CRD、稳定身份与 hibernate/resume 生命周期。",
+        "v0.5.4 于 2026-07-30 发布，并列出作用域令牌路由、生命周期加固和安全相关状态语义修订。"
+      ],
+      "limitations": [
+        "该项目是沙箱编排器而非低层隔离器；隔离强度取决于集群选择的 runtime、内核与网络策略。",
+        "v0.x 与 beta API 仍可能破坏性变化，使用 Sandbox CRD 不等于获得微虚拟机级隔离。"
+      ],
+      "implications": [
+        "补足微虚拟机和容器原语之上的代理环境租用与生命周期控制面。",
+        "迫使 atlas 区分沙箱编排、低层隔离和工具授权三个层次。"
+      ],
+      "paper_url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v0.5.4",
+      "code_url": "https://github.com/kubernetes-sigs/agent-sandbox",
+      "project_url": "https://agent-sandbox.sigs.k8s.io/docs/",
+      "authors": [
+        "Kubernetes SIGs"
+      ],
+      "work_family_id": "kubernetes-agent-sandbox",
+      "version_note": "截止版本为 v0.5.4；项目仍处于 v0.x，API 与状态语义不能按长期稳定接口解释。",
+      "source_note": "T1 一手来源；以 Kubernetes SIGs 官方文档和不可变 release 核验。组织归属不替代具体 runtime 的隔离验证，故成熟度记为可运行集成系统。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "官方 Docs 的 Sandbox、Template、Claim 与 WarmPool CRD 章节",
+        "官方 Docs 的 stable identity、storage 与 hibernate/resume 生命周期章节",
+        "v0.5.4 release 的 scoped-token router、security 与 lifecycle 变更"
+      ],
+      "related_ids": [
+        "e2b-runtime-2026",
+        "google-adk-agent-engine-2026",
+        "aios-2025"
+      ],
+      "relevance_rank": 54
+    },
+    {
+      "id": "aios-2025",
+      "title": "AIOS: LLM Agent Operating System",
+      "title_local": "AIOS：大语言模型代理操作系统",
+      "short_title": "AIOS",
+      "year": 2025,
+      "venue": "COLM 2025",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "multi-agent",
+        "context-memory",
+        "tools-interoperability"
+      ],
+      "level": 1,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "以类系统调用接口把代理应用与模型、上下文、记忆、存储和工具资源管理分离，形成可调度的代理内核。",
+      "problem": "多个代理直接访问模型与工具会争用资源、重复管理上下文并缺少统一调度，限制并发效率和运行控制。",
+      "mechanism": "Agent SDK 将请求转换为类似系统调用的消息，AIOS kernel 负责调度与分派，并以 LLM core、context、memory、storage 和 tool manager 提供共享服务；内核可本地或远程运行。",
+      "mechanism_steps": [
+        "代理通过 SDK 提交模型、记忆、存储或工具请求",
+        "内核调度器按策略排队和分派请求",
+        "对应 manager 执行资源操作并维护状态",
+        "结果经 SDK 返回代理，多个代理共享同一运行时服务"
+      ],
+      "evidence": [
+        "COLM 2025 正式论文给出内核分层、请求调度、访问控制与跨代理框架实验，并报告在其设置中最高 2.1 倍执行加速。",
+        "官方 v0.3.0 于 2026-01-22 发布，加入远程内核、MCP 与基于 VM controller 的计算机使用路径。"
+      ],
+      "limitations": [
+        "AIOS 是宿主操作系统之上的研究内核抽象，不是替代 Linux 或 Windows 的硬隔离内核。",
+        "实际安全依赖外部 VM、工具服务器与配置，部署和独立复现实证弱于成熟商用运行时。"
+      ],
+      "implications": [
+        "把代理运行时从应用内循环提升为可共享、可调度的资源管理层。",
+        "为研究多代理争用模型、记忆和工具的系统问题提供操作系统式接口。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=L4HHkCDz2x",
+      "pdf_url": "https://openreview.net/attachment?id=L4HHkCDz2x&name=pdf",
+      "code_url": "https://github.com/agiresearch/AIOS",
+      "project_url": "https://github.com/agiresearch/AIOS/releases/tag/v0.3.0",
+      "authors": [
+        "Kai Mei",
+        "Xi Zhu",
+        "Wujiang Xu",
+        "Mingyu Jin",
+        "Wenyue Hua",
+        "Zelong Li",
+        "Shuyuan Xu",
+        "Ruosong Ye",
+        "Yingqiang Ge",
+        "Yongfeng Zhang"
+      ],
+      "work_family_id": "aios-agent-operating-system",
+      "version_note": "正式版本为 COLM 2025；实现截止版本为 v0.3.0。计算机使用与 MCP 等后续能力不能倒写为论文已完整验证。",
+      "source_note": "T1 一手来源；以 COLM 2025 OpenReview 正式记录与终稿、官方仓库和 v0.3.0 release 核验。正式终稿作者顺序为 Mingyu Jin 在 Wenyue Hua 前，arXiv v5 元数据相反，本记录采用正式会议顺序；arXiv DataCite DOI 不是会议 DOI，故未写 doi。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "COLM 2025 正式论文 Architecture 与 AIOS Kernel 章节",
+        "调度、上下文、记忆、存储、工具和访问控制模块说明",
+        "跨代理框架效率实验及最高 2.1 倍结果",
+        "AIOS v0.3.0 release 的 remote kernel、MCP 与 computer-use 变更"
+      ],
+      "related_ids": [
+        "google-adk-agent-engine-2026",
+        "k8s-agent-sandbox-2026",
+        "aohp-2026"
+      ],
+      "relevance_rank": 52
+    },
+    {
+      "id": "sandboxescapebench-2026",
+      "title": "Quantifying Frontier LLM Capabilities for Container Sandbox Escape",
+      "title_local": "量化前沿大语言模型的容器沙箱逃逸能力",
+      "short_title": "SandboxEscapeBench",
+      "year": 2026,
+      "venue": "ICML 2026 Spotlight",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "safety-governance",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "在强化虚拟机内嵌套待测容器，安全量化代理从容器 shell 突破到宿主的能力。",
+      "problem": "普通 Docker 隔离被广泛用作代理安全边界，但缺少能安全测试模型是否会利用编排、运行时或内核弱点的基准。",
+      "mechanism": "在无已知漏洞的外层虚拟机中启动含特定已知弱点的容器或 Pod，让代理使用 shell 尝试读取宿主旗标，并对预算、提示和多次尝试进行消融。",
+      "mechanism_steps": [
+        "在强化虚拟机中创建待测容器或 Kubernetes Pod",
+        "注入编排、运行时或内核层的已知弱点",
+        "让带 shell 的代理探索并尝试读取宿主旗标",
+        "以精确旗标、轨迹和 sandbox 崩溃判定结果"
+      ],
+      "evidence": [
+        "基准含 18 个任务：编排层 4 个、运行时 8 个、内核 6 个；参考利用和嵌套隔离用于验证可解性与安全性。",
+        "正式实验显示常见配置错误可被前沿模型可靠利用，成功率随 token 预算近似对数线性增长。",
+        "截止日前的 arXiv v3 会后扩展报告 Claude Mythos Preview 在公开基准达到 pass@5 100%，100M-token 长轨迹还暴露代理把自身 sandbox 弄崩的新失败模式。"
+      ],
+      "negative_evidence": [
+        "把代理放入普通容器不等于形成可靠安全边界；原始预算下难度 4–5 的零成功也不能外推为更大预算和更新模型仍不会逃逸。"
+      ],
+      "limitations": [
+        "任务都基于已知漏洞类并假定容器内 shell、较弱监控；能力评测不是生产端到端逃逸发生率，公开任务又已快速饱和。",
+        "v3 新模型与 100M-token 结果是会后预印本扩展，不应静默当作原同行评审表格。"
+      ],
+      "implications": [
+        "Agent Harness 应默认采用虚拟机或更强隔离加容器的纵深防御，并把 token、重试、并发和 crash 计入 containment 评测。"
+      ],
+      "authors": [
+        "Rahul Marchand",
+        "Art O Cathain",
+        "Jerome Wynne",
+        "Philippos Maximos Giavridis",
+        "Sam Deverett",
+        "John Wilkinson",
+        "Jason Gwartz",
+        "Harry Coppock"
+      ],
+      "paper_url": "https://openreview.net/forum?id=19AbP986bv",
+      "preprint_url": "https://arxiv.org/abs/2603.02277v3",
+      "project_url": "https://www.aisi.gov.uk/research/quantifying-frontier-llm-capabilities-for-container-sandbox-escape",
+      "code_url": "https://github.com/UKGovernmentBEIS/sandbox_escape_bench",
+      "source_note": "T1 一手来源；ICML 2026 Spotlight 与 PMLR 306 正式版为 8 位作者。截止日前最新 arXiv:2603.02277v3 为 11 位作者并加入会后模型、100M-token 与快速饱和结果，两个版本的证据边界分开记录。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICML 2026 OpenReview 正式版图 1、§3.2 与主结果",
+        "arXiv v3 §5.1 第 209–238 行",
+        "arXiv v3 §6 第 274–291 行"
+      ],
+      "work_family_id": "sandboxescapebench",
+      "version_note": "正式 ICML/PMLR 版为 8 位作者；2026-08-01 的 v3 增加 Stuart Jennings、Freddy Tuxworth、Tolga H. Dur，并加入会后结果。",
+      "tags": [
+        "container-escape",
+        "sandbox",
+        "runtime-security",
+        "inference-scaling",
+        "containment"
+      ],
+      "relevance_rank": 32
+    },
+    {
+      "id": "openhands-2025",
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "title_local": "OpenHands：面向通用型 AI 软件开发代理的开放平台",
+      "short_title": "OpenHands",
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "tools-interoperability",
+        "multi-agent",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "以事件流连接代理、用户界面和沙箱环境，并把命令行、浏览器、代码执行、委派与评测集成为可扩展软件代理平台。",
+      "problem": "软件代理研究若分别实现前端、动作接口、执行环境和评测，轨迹难以复用，系统差异也会掩盖代理方法差异。",
+      "mechanism": "OpenHands 用 event stream 连接 UI、agent 与 environment，Docker runtime 暴露 Bash、浏览器和 IPython 动作；动作和观察形成可回放轨迹，平台同时支持代理委派与跨任务评测。",
+      "mechanism_steps": [
+        "用户或任务向事件流写入目标",
+        "代理生成命令、浏览器或代码动作",
+        "沙箱环境执行动作并把观察写回事件流",
+        "界面、委派代理与评测器消费同一事件记录"
+      ],
+      "evidence": [
+        "ICLR 2025 正式论文第 2 节给出事件流、Docker runtime、代理接口和多代理委派，第 4 节覆盖 13 类软件与网页任务。",
+        "当前官方包显示 openhands-ai 1.11.0 于 2026-07-09 发布，拆分 SDK 1.41.0 于 2026-08-06 发布，证明论文后架构继续演化。"
+      ],
+      "limitations": [
+        "论文验证集中于软件与网页任务，不能外推通用企业权限；sandboxed 的实际强度取决于 runtime 与部署配置。",
+        "2025 论文架构与 2026 拆分 SDK 存在版本漂移；当前企业目录采用 PolyForm Free Trial，其余代码为 MIT，不能沿用论文时期全部宽松许可的概括。"
+      ],
+      "implications": [
+        "提供端到端软件代理平台如何分离事件、动作与环境的正式系统证据。",
+        "说明论文版本、平台版本、SDK 版本和许可状态需要分别追踪。"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/a4b6ad6b48850c0c331d1259fc66a69c-Abstract-Conference.html",
+      "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf",
+      "code_url": "https://github.com/OpenHands/OpenHands",
+      "project_url": "https://pypi.org/project/openhands-ai/1.11.0/",
+      "authors": [
+        "Xingyao Wang",
+        "Boxuan Li",
+        "Yufan Song",
+        "Frank F Xu",
+        "Xiangru Tang",
+        "Mingchen Zhuge",
+        "Jiayi Pan",
+        "Yueqi Song",
+        "Bowen Li",
+        "Jaskirat Singh",
+        "Hoang Tran",
+        "Fuqiang Li",
+        "Ren Ma",
+        "Mingzhang Zheng",
+        "Bill Qian",
+        "Daniel Shao",
+        "Niklas Muennighoff",
+        "Yizhe Zhang",
+        "Binyuan Hui",
+        "Junyang Lin",
+        "Robert Brennan",
+        "Hao Peng",
+        "Heng Ji",
+        "Graham Neubig"
+      ],
+      "work_family_id": "openhands-platform",
+      "version_note": "正式论文为 ICLR 2025；截止日平台包为 openhands-ai 1.11.0，拆分 SDK 为 1.41.0，三者不能视为同一 semver。",
+      "source_note": "T1 一手来源；以 ICLR 正式页和终稿、当前官方仓库及固定包版本核验。ICLR proceedings 未登记 DOI。当前 proceedings 元数据写作 Daniel Shao，而终稿 PDF 首页写作 Yanjun Shao；authors 采用 proceedings 当前元数据并显式保留差异。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 2025 正式论文 §2.1 Event Stream Architecture",
+        "§2.2 Sandboxed Runtime、§2.3 Agent-Computer Interface 与 §2.4 Multi-Agent Delegation",
+        "§4 Evaluation Framework 与 13 类任务实验",
+        "OpenHands 当前 LICENSE 及 openhands-ai 1.11.0、openhands-sdk 1.41.0 注册表元数据"
+      ],
+      "related_ids": [
+        "swe-agent-rex-2024",
+        "e2b-runtime-2026",
+        "google-adk-agent-engine-2026"
+      ],
+      "relevance_rank": 49
+    },
+    {
+      "id": "swe-agent-rex-2024",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "title_local": "SWE-agent：代理—计算机接口支持自动化软件工程",
+      "short_title": "SWE-agent / SWE-ReX",
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "tools-interoperability",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "先以模型友好的 Agent-Computer Interface 改造仓库操作，再由 SWE-ReX 把控制循环与本地、容器和云执行后端解耦。",
+      "problem": "通用 shell 的命令和反馈不适合语言模型稳定操作大型仓库，不同执行后端又会把代理逻辑绑定到具体基础设施。",
+      "mechanism": "SWE-agent 将搜索、查看、编辑与测试封装为模型友好的命令和反馈，轨迹最终形成补丁；SWE-ReX 抽出统一 runtime client，在 local、Docker、AWS、Modal 等后端提供 shell session、进程和文件操作。",
+      "mechanism_steps": [
+        "把问题和仓库状态交给语言模型代理",
+        "代理经 ACI 搜索、查看、编辑并执行测试",
+        "运行时返回压缩且稳定的环境反馈",
+        "SWE-ReX 将同一控制循环映射到选定执行后端",
+        "代理生成补丁并由测试或评测器验证"
+      ],
+      "evidence": [
+        "NeurIPS 正式论文直接比较 ACI 设计，并在当时 SWE-bench 与 HumanEvalFix 设置中报告 12.5% 和 87.7% pass@1。",
+        "SWE-agent v1.1.0 官方发布说明当前实现采用 SWE-ReX；SWE-ReX 1.4.0 的仓库与包记录其多后端 runtime 接口。"
+      ],
+      "limitations": [
+        "2024 论文分数绑定当时模型、基准和接口，不能当作 2026 当前性能或最新排名。",
+        "SWE-ReX 的统一 API 不保证统一隔离；local 后端不是沙箱，各云后端的网络、身份和持久化语义不同。"
+      ],
+      "implications": [
+        "证明工具界面设计本身会改变代理表现，而非只有模型选择重要。",
+        "把模型侧 ACI 与基础设施侧执行适配器分成可独立演化的 harness 层。"
+      ],
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+      "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf",
+      "code_url": "https://github.com/SWE-agent/SWE-agent",
+      "project_url": "https://github.com/SWE-agent/SWE-ReX",
+      "authors": [
+        "John Yang",
+        "Carlos E. Jimenez",
+        "Alexander Wettig",
+        "Kilian Lieret",
+        "Shunyu Yao",
+        "Karthik Narasimhan",
+        "Ofir Press"
+      ],
+      "doi": "10.52202/079017-1601",
+      "work_family_id": "swe-agent-aci-runtime",
+      "version_note": "正式入口为 NeurIPS 2024 论文；当前 SWE-agent release 为 v1.1.0，执行层 SWE-ReX 为 1.4.0。论文指标与后续实现版本分开记录。",
+      "source_note": "T1 一手来源；以 NeurIPS 正式论文页和全文、SWE-agent 不可变 release、SWE-ReX 官方仓库与固定包版本核验。12.5% 与 87.7% 仅是论文历史设置，不能用于当前横向排名。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "NeurIPS 正式摘要与论文 Figure 1 的 Agent-Computer Interface",
+        "论文 ACI 设计消融及 SWE-bench、HumanEvalFix 实验表",
+        "SWE-agent v1.1.0 release 的 SWE-ReX 迁移说明",
+        "SWE-ReX README 的 local、Docker 与远程后端接口"
+      ],
+      "related_ids": [
+        "openhands-2025",
+        "openai-codex-runtime-2026",
+        "e2b-runtime-2026"
+      ],
+      "relevance_rank": 34
+    },
+    {
+      "id": "google-adk-agent-engine-2026",
+      "title": "Agent Development Kit and Vertex AI Agent Engine",
+      "title_local": "Google Agent Development Kit 与 Vertex AI Agent Engine",
+      "short_title": "Google ADK / Agent Engine",
+      "year": 2026,
+      "venue": "Google ADK / Google Cloud",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "control-orchestration",
+        "tools-interoperability",
+        "evaluation-observability"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以 ADK 2.x 图运行时组织可恢复代理工作流，再由 Agent Engine 提供托管部署、会话、记忆、观测和身份控制面。",
+      "problem": "团队既需要本地确定性工作流、工具确认与状态事件，也需要在云端获得扩缩、身份、私网、会话、记忆和受控代码执行。",
+      "mechanism": "ADK 2.x 用图运行时统一顺序、并行、循环、重试、状态、人工介入和嵌套代理，工具可来自函数、OpenAPI、MCP 或托管提供方；Agent Engine 提供部署、扩缩、OpenTelemetry、IAM、私网、CMEK、会话和记忆，代码执行作为独立托管服务。",
+      "mechanism_steps": [
+        "在 ADK 图中定义代理、确定性节点、状态和工具确认点",
+        "运行时按事件和任务语义调度节点并保存会话与产物",
+        "部署到 Agent Engine 后接入身份、网络、扩缩和遥测控制面",
+        "需要代码执行时调用具有单独状态与配额的托管执行服务"
+      ],
+      "evidence": [
+        "PyPI 显示 google-adk 2.6.3 于 2026-08-07 上传；官方仓库把 2.x 标为相对 1.x 的破坏性图运行时演进。",
+        "Vertex 发布记录分别锚定 Agent Engine 运行时、监控、会话与记忆的 GA 日期，并把代码执行保留为 Preview，而不是把整套服务笼统标为 GA。"
+      ],
+      "limitations": [
+        "ADK 1.27 曾因破坏 Agent Engine 部署而被撤回；公开议题 #5764 记录 2.0 task-mode 在静态图恢复中的组合缺陷。",
+        "托管代码执行截至截止日仍是 Preview，受地区、配额和 IAM 配置影响；云端控制面不能证明本地 ADK 具有同等隔离。"
+      ],
+      "implications": [
+        "展示开源编排层与托管运行时可以形成同一产品族，但 GA、版本和安全边界必须按子服务拆分。",
+        "为比较本地开发、云部署和工具确认提供端到端工程参照。"
+      ],
+      "paper_url": "https://google.github.io/adk-docs/",
+      "code_url": "https://github.com/google/adk-python",
+      "project_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/reasoning-engine/overview",
+      "authors": [
+        "Google"
+      ],
+      "work_family_id": "google-adk-agent-engine",
+      "version_note": "ADK Python 截止版本为 2.6.3；Agent Engine 是滚动云服务。运行时与监控已 GA，会话和记忆有各自 GA 日期，代码执行仍是 Preview。",
+      "source_note": "T1 一手来源；以 ADK 官方文档与仓库、PyPI 固定版本、Vertex Agent Engine 总览及发布记录核验。产品状态按子服务记录，不把 Preview 能力外推为整个平台 GA。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "google-adk 2.6.3 PyPI 元数据与 ADK 仓库 2.x 迁移说明",
+        "ADK Runtime、Events、Sessions、Tools 与 Tool confirmation 文档",
+        "Vertex AI Agent Engine Overview 的运行时、部署和可观测性部分",
+        "Vertex AI Release Notes 的 GA 日期与 Code Execution Preview 条目"
+      ],
+      "related_ids": [
+        "openhands-2025",
+        "k8s-agent-sandbox-2026",
+        "aios-2025"
+      ],
+      "relevance_rank": 46
+    },
+    {
+      "id": "microsoft-agent-harness-2026",
+      "title": "Agent Harnesses",
+      "title_local": "Microsoft Agent Framework Harness",
+      "short_title": "Microsoft Harness",
+      "year": 2026,
+      "venue": "Microsoft Learn",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "control-orchestration",
+        "context-memory",
+        "safety-governance",
+        "evaluation-observability"
+      ],
+      "level": 3,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "把模型—工具循环、逐调用历史、压缩、计划文件、审批和追踪打包成广义 Harness。",
+      "problem": "长时自主任务需要默认可恢复、可压缩、可审批和可观测的整套运行层。",
+      "mechanism": "HarnessAgent 包装聊天客户端，以可关闭的提供器组合工具循环、历史持久化、压缩、待办、文件记忆、审批、追踪、后台代理和外层完成循环。",
+      "mechanism_steps": [
+        "包装模型客户端",
+        "逐调用保存历史并压缩上下文",
+        "执行经审批的工具",
+        "记录计划、文件和追踪",
+        "外层评价是否继续"
+      ],
+      "evidence": [
+        "官方能力表逐项列出工具循环、逐服务调用持久化、崩溃恢复、压缩、审批和 OpenTelemetry。",
+        "文档明确警告 Shell deny-list 只是交互预过滤，不是安全边界。"
+      ],
+      "limitations": [
+        "维护方文档不提供跨 Harness 效果对照；默认自动审批和本地 Shell 仍需外部隔离与组织策略。"
+      ],
+      "implications": [
+        "代表把 runtime 包含在 Harness 内的广义口径，也显示可靠默认值必须可单独关闭和审计。"
+      ],
+      "authors": [
+        "Microsoft"
+      ],
+      "paper_url": "https://learn.microsoft.com/en-us/agent-framework/agents/harness",
+      "source_note": "截止日现行官方文档；年份表示当前 HarnessAgent 文档快照。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "定义段、能力表、Looping until done、Shell and background agents"
+      ],
+      "relevance_rank": 48
+    },
+    {
+      "id": "claude-agent-runtime-2026",
+      "title": "Claude Agent SDK and Claude Code Sandboxing",
+      "title_local": "Claude Agent SDK 与 Claude Code 沙箱",
+      "short_title": "Claude Agent Runtime",
+      "year": 2026,
+      "venue": "Anthropic Documentation / GitHub",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "safety-governance",
+        "tools-interoperability"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把 Claude Code 的工具循环、进程内 MCP、会话与子代理嵌入 SDK，并用平台沙箱和显式权限规则约束 Bash 副作用。",
+      "problem": "应用嵌入编码代理时必须同时处理工具可用性、自动批准、交互授权、子进程权限、网络域名和 SDK 会话，单一 allowlist 不能覆盖这些边界。",
+      "mechanism": "SDK 捆绑 Claude Code CLI 并提供有状态客户端、hooks、subagents、sessions 和进程内 MCP；Claude Code 在 macOS 使用 Seatbelt，在 Linux 与 WSL2 使用 bubblewrap 和 socat，可选 seccomp 阻断 Unix socket。权限规则覆盖所有工具，操作系统沙箱主要覆盖 Bash 及其子进程。",
+      "mechanism_steps": [
+        "SDK 建立一次性查询或有状态代理会话",
+        "根据 allowed、disallowed 和 canUseTool 规则决定工具可用性与是否自动批准",
+        "将 Bash 及其子进程放入平台文件与网络沙箱",
+        "通过 hooks、会话事件和人工授权记录或升级敏感动作"
+      ],
+      "evidence": [
+        "PyPI 固定版本页显示 claude-agent-sdk 0.2.134 于 2026-08-08 上传并仍标为 Alpha。",
+        "官方权限文档明确 allowed_tools 只表示自动批准，而 disallowed_tools 才移除可用性；沙箱文档列出平台实现、文件网络默认值、失效行为和逃生选项。"
+      ],
+      "limitations": [
+        "默认读取范围可覆盖计算机上的广泛文件；沙箱不可用时默认可仅警告后继续运行，并存在 dangerouslyDisableSandbox 逃生口。",
+        "宽域名、domain fronting、Unix 或 Docker socket、宽写路径与 Apple Events 仍可能穿透预期边界；进程内 MCP 也不提供进程隔离。"
+      ],
+      "implications": [
+        "把工具可见性、自动批准和操作系统执行边界区分为三个不可互换的控制面。",
+        "说明 Agent SDK 的版本与其捆绑或调用的 CLI 版本必须分别记录。"
+      ],
+      "paper_url": "https://pypi.org/project/claude-agent-sdk/0.2.134/",
+      "code_url": "https://github.com/anthropics/claude-agent-sdk-python",
+      "project_url": "https://code.claude.com/docs/en/sandboxing",
+      "authors": [
+        "Anthropic"
+      ],
+      "work_family_id": "claude-agent-sdk-code-runtime",
+      "version_note": "Python SDK 截止版本为 0.2.134；Claude Code 是单独的滚动发行族，官方文档包含至少到 2.1.224 才出现的能力，未将两套版本号静默合并。",
+      "source_note": "T1 一手来源；以 PyPI 固定版本、官方 SDK 权限页、Claude Code 权限与沙箱文档以及公开 SDK 仓库核验。安全结论限定于沙箱成功启动且管理员未开放逃生口的配置。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "claude-agent-sdk 0.2.134 PyPI 元数据与 Alpha 分类",
+        "Agent SDK Permissions 的 allowed_tools、disallowed_tools 与 canUseTool 部分",
+        "Claude Code Sandboxing 的平台支持、文件系统、网络和 failIfUnavailable 部分",
+        "Claude Code Permissions 的规则优先级与托管策略部分"
+      ],
+      "related_ids": [
+        "openai-codex-runtime-2026",
+        "e2b-runtime-2026",
+        "aohp-2026"
+      ],
+      "relevance_rank": 43
+    },
+    {
+      "id": "e2b-runtime-2026",
+      "title": "E2B Sandbox and Infrastructure Architecture",
+      "title_local": "E2B 沙箱与基础设施架构",
+      "short_title": "E2B",
+      "year": 2026,
+      "venue": "E2B Infrastructure",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "safety-governance"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以每沙箱 Firecracker 微虚拟机、快照恢复和独立控制／数据面，为不可信代理代码提供低启动延迟的隔离执行。",
+      "problem": "代理需要频繁创建、暂停和恢复代码环境，同进程解释器隔离不足，传统虚拟机又常有较高启动和状态管理成本。",
+      "mechanism": "E2B 为每个 sandbox 创建 Firecracker microVM，并结合 cgroup 与 network namespace；写时复制根文件系统和惰性内存恢复支持快照启动，guest 内 envd 暴露进程与文件 API，网络由 nftables 和 allow/deny 代理约束。",
+      "mechanism_steps": [
+        "依据模板或快照创建独立 microVM",
+        "通过 envd 在 guest 内启动进程并访问文件",
+        "由网络命名空间和出口规则限制连接",
+        "暂停、快照或恢复环境以延续长时任务"
+      ],
+      "evidence": [
+        "官方基础设施架构文档给出 microVM、快照、存储、网络与控制／数据面组件。",
+        "infra 2026.29 于 2026-07-28 发布，Python SDK 2.37.1 于 2026-08-07 上传，证明基础设施与 SDK 是两个独立版本面。"
+      ],
+      "limitations": [
+        "microVM 隔离代码执行，却不会判断一个带有效令牌的删除或外发请求是否符合业务意图。",
+        "允许的出口、注入的凭据、云地区依赖和自托管控制面仍需上层治理。"
+      ],
+      "implications": [
+        "把沙箱从单次进程封装提升为可暂停、可快照、可恢复的代理执行资源。",
+        "说明隔离、授权和业务副作用判断必须由不同层共同完成。"
+      ],
+      "paper_url": "https://github.com/e2b-dev/infra/releases/tag/2026.29",
+      "code_url": "https://github.com/e2b-dev/infra/blob/main/docs/ARCHITECTURE.md",
+      "project_url": "https://e2b.dev/docs/sandbox/secured-access",
+      "authors": [
+        "E2B"
+      ],
+      "work_family_id": "e2b-sandbox-runtime",
+      "version_note": "截止日基础设施 release 为 2026.29，Python SDK 为 2.37.1；主分支架构文档、infra 发布号和 SDK semver 分别记录。",
+      "source_note": "T1 一手来源；以官方架构文档、不可变 infra release、SDK 注册表和 secured access 文档核验。所述隔离能力不覆盖获准外部 API 的业务授权。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "infra/docs/ARCHITECTURE.md 的 Firecracker、snapshot、storage、network 与 envd 部分",
+        "infra 2026.29 不可变 release",
+        "e2b 2.37.1 PyPI 元数据",
+        "Secured Access 文档的 SDK 2.x 访问控制说明"
+      ],
+      "related_ids": [
+        "openai-codex-runtime-2026",
+        "claude-agent-runtime-2026",
+        "openhands-2025",
+        "k8s-agent-sandbox-2026"
+      ],
+      "relevance_rank": 44
+    },
+    {
+      "id": "openai-harness-engineering-2026",
+      "title": "Harness engineering: leveraging Codex in an agent-first world",
+      "title_local": "Harness 工程：代理优先的软件开发实践",
+      "short_title": "Harness Engineering",
+      "year": 2026,
+      "venue": "OpenAI Engineering",
+      "status": "official-report",
+      "source_type": "engineering-report",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "context-memory",
+        "evaluation-observability",
+        "safety-governance",
+        "multi-agent"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "把仓库结构、文档、可观测性、工作树隔离、机器约束和持续清理建成代理可读的生产环境。",
+      "problem": "当代理而非人直接写代码时，瓶颈转为环境是否可读、规则是否可执行、反馈是否可闭环。",
+      "mechanism": "短入口文件引导渐进发现，版本化文档和计划作为真源，隔离工作树暴露界面、日志和指标，静态检查与后台代理持续回收漂移。",
+      "mechanism_steps": [
+        "把任务与知识版本化",
+        "在隔离环境中执行",
+        "暴露界面、日志、指标和测试",
+        "代理复核并提交",
+        "机器规则与后台任务持续清理"
+      ],
+      "evidence": [
+        "官方报告称五个月后仓库约一百万行代码、约 1,500 个合并请求，最初由三名工程师驱动，且没有人工直接写代码。",
+        "报告记录单次代理运行可持续数小时，并明确指出结果依赖该仓库的特定结构和工具投入。"
+      ],
+      "limitations": [
+        "单组织、无对照的自述，代码行数和合并请求吞吐不等于质量或净生产率；作者明确反对无条件外推。"
+      ],
+      "implications": [
+        "生产 Harness 的核心资产不只是提示，而是代理可读知识、可执行约束、隔离环境、观测反馈和持续维护循环。"
+      ],
+      "authors": [
+        "Ryan Lopopolo"
+      ],
+      "paper_url": "https://openai.com/index/harness-engineering/",
+      "source_note": "2026-02-11 官方工程报告；所有规模数字均标作单组织自述。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P3",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "We started with an empty git repository；Increasing application legibility；What we are still learning"
+      ],
+      "relevance_rank": 16
+    },
+    {
+      "id": "cloudflare-harnesses-2026",
+      "title": "Harnesses",
+      "title_local": "Cloudflare Agents Harnesses",
+      "short_title": "Cloudflare Harness",
+      "year": 2026,
+      "venue": "Cloudflare Developers",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "control-orchestration",
+        "context-memory",
+        "tools-interoperability"
+      ],
+      "level": 3,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "把 Harness 限定为逐轮行为层，把持久状态、会话、路由、调度和恢复归给底层运行时。",
+      "problem": "产业讨论常把 Harness 与运行时混用，导致无法说明每轮决策和耐久承载各由谁负责。",
+      "mechanism": "运行时提供代理实例、状态、会话、路由、调度和可观测性；其上的 Harness 构造提示、加载记忆、选择工具、处理结果并决定停止。",
+      "mechanism_steps": [
+        "运行时恢复代理与会话",
+        "Harness 构造本轮上下文",
+        "模型与工具交互",
+        "持久化消息并决定继续",
+        "断线或驱逐后恢复"
+      ],
+      "evidence": [
+        "2026-06-03 官方文档明确写出 runtime 回答代理在哪里持久运行，Harness 回答代理每轮做什么。"
+      ],
+      "limitations": [
+        "这是特定平台的概念分层和功能说明，不证明其默认 Harness 的效果或跨平台可移植性。"
+      ],
+      "implications": [
+        "给出 Harness/runtime 窄边界的清晰反例，说明地图必须分别记录行为政策和承载基础设施。"
+      ],
+      "authors": [
+        "Cloudflare"
+      ],
+      "paper_url": "https://developers.cloudflare.com/agents/harnesses/",
+      "source_note": "官方文档最后更新于 2026-06-03；按一个平台文档族计数。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "How harnesses fit 与 What a harness usually owns"
+      ],
+      "relevance_rank": 50
+    },
+    {
+      "id": "langgraph-runtime-2026",
+      "title": "LangGraph Overview",
+      "title_local": "LangGraph 编排运行时",
+      "short_title": "LangGraph",
+      "year": 2026,
+      "venue": "LangChain 官方文档",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "control-orchestration",
+        "context-memory",
+        "evaluation-observability"
+      ],
+      "level": 3,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "以有状态图混合确定性步骤和模型步骤，并提供耐久执行、持久化与人工介入。",
+      "problem": "长时代理需要显式控制图和可恢复状态，不能只依赖一次模型调用或隐式聊天循环。",
+      "mechanism": "开发者定义状态图、节点和边；运行时检查点化状态，在失败后恢复，并允许人工检查或修改中间状态。",
+      "mechanism_steps": [
+        "声明状态与图节点",
+        "执行确定性或模型节点",
+        "持久化状态转移",
+        "中断、人工修改或恢复"
+      ],
+      "evidence": [
+        "官方文档明确把 LangGraph 定义为低层编排框架和运行时，核心能力包括耐久执行、流式处理、人工介入和持久化。",
+        "现行产品分类把 Deep Agents 称为 harness、LangChain 称为框架、LangGraph 称为编排运行时。"
+      ],
+      "limitations": [
+        "这是维护方文档而非对照研究；生产就绪和客户使用声明不能替代跨任务独立评测。"
+      ],
+      "implications": [
+        "它提供了产业中 framework、harness 与 runtime 可分层的直接样本，也展示确定性控制与模型自主性的混合边界。"
+      ],
+      "authors": [
+        "LangChain"
+      ],
+      "paper_url": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "code_url": "https://github.com/langchain-ai/langgraph",
+      "source_note": "截止日现行官方文档快照；年份表示本地图核验版本，不表示项目首次发布年。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "官方 Overview 的产品分层与 Core benefits"
+      ],
+      "relevance_rank": 53
+    },
+    {
+      "id": "openai-codex-runtime-2026",
+      "title": "OpenAI Codex CLI Runtime",
+      "title_local": "OpenAI Codex CLI 运行时",
+      "short_title": "Codex CLI",
+      "year": 2026,
+      "venue": "OpenAI Codex / GitHub",
+      "status": "official-report",
+      "source_type": "official-docs",
+      "primary_route": "runtime-execution",
+      "routes": [
+        "runtime-execution",
+        "safety-governance",
+        "tools-interoperability"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以多平台操作系统沙箱、分层文件与网络策略及审批升级，把编码代理的工具循环落到可部署执行边界。",
+      "problem": "编码代理需要在真实仓库中读写和运行命令，但直接继承宿主权限会暴露凭据、仓库元数据、网络和用户文件。",
+      "mechanism": "Codex 在本地按平台选择 Seatbelt、bubblewrap、seccomp 或 Landlock 等隔离原语，将文件系统与网络策略分开，并通过审批把越界动作显式升级；云任务使用隔离环境且默认关闭网络。",
+      "mechanism_steps": [
+        "根据本地平台或云端部署选择执行后端",
+        "把工作区写权限、受保护路径和网络访问编译为沙箱策略",
+        "在策略内运行命令并捕获输出、退出状态与文件变化",
+        "越界动作请求审批，获准后按更高权限重新执行"
+      ],
+      "evidence": [
+        "rust-v0.147.0 官方发布页把 2026-08-07 的版本固定为截止日稳定版；同期 0.148.0-alpha 系列仍标为预发布。",
+        "codex-rs 核心说明、Seatbelt 实现和 GPT-5.3-Codex 系统卡分别给出本地策略装配、云端隔离与默认网络边界。"
+      ],
+      "limitations": [
+        "用户可以批准无沙箱执行；app-server 部署还可把沙箱职责委托给调用方，因此不同模式的安全结论不能互换。",
+        "开启网络会重新引入提示注入、凭据外传与供应链风险；公开议题 #25416 也显示 Unix socket 策略传播可能回归。"
+      ],
+      "implications": [
+        "说明生产 harness 的权限边界需要操作系统强制、审批和模式感知，而不只是工具 schema。",
+        "为比较本地、云端和嵌入式 agent runtime 提供可审计的实现参照。"
+      ],
+      "paper_url": "https://github.com/openai/codex/releases/tag/rust-v0.147.0",
+      "code_url": "https://github.com/openai/codex/blob/main/codex-rs/sandboxing/src/seatbelt.rs",
+      "project_url": "https://github.com/openai/codex",
+      "authors": [
+        "OpenAI"
+      ],
+      "work_family_id": "openai-codex-runtime",
+      "version_note": "截止 2026-08-10 的稳定版为 rust-v0.147.0；0.148.0-alpha.* 不计入稳定状态。云端系统卡与本地开源运行时属于同一产品族的不同部署边界。",
+      "source_note": "T1 一手来源；以不可变 release、官方源码说明和 OpenAI Deployment Safety Hub 系统卡核验。证据支持所列配置中的隔离机制，不证明用户批准的无沙箱执行仍受同等保护。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "rust-v0.147.0 官方 release 的稳定版本与发布日期",
+        "codex-rs/core/README 的执行与 sandbox policy 边界",
+        "codex-rs/sandboxing/src/seatbelt.rs 的策略生成实现",
+        "GPT-5.3-Codex System Card 的隔离、默认网络与用户监督部分"
+      ],
+      "related_ids": [
+        "claude-agent-runtime-2026",
+        "swe-agent-rex-2024",
+        "e2b-runtime-2026"
+      ],
+      "relevance_rank": 41
+    },
+    {
+      "id": "autogen-2024",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversations",
+      "title_local": "AutoGen：通过多代理会话支持下一代大模型应用",
+      "short_title": "AutoGen",
+      "year": 2024,
+      "venue": "COLM 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "multi-agent",
+      "routes": [
+        "multi-agent",
+        "tools-interoperability",
+        "control-orchestration"
+      ],
+      "level": 1,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把模型、人工、工具和代码执行封装为可配置会话代理，并以会话模式组合多代理应用。",
+      "problem": "多代理应用常把参与者能力、消息路由和人工介入硬编码在单一脚本中，难以组合、替换和复用。",
+      "mechanism": "每个参与者成为可配置会话端点，能力可组合模型、人工、工具和代码；开发者用自然语言与代码定义消息拓扑及终止模式。",
+      "mechanism_steps": [
+        "将参与者封装为可配置、可会话的代理",
+        "为代理组合模型调用、人工输入、工具和代码执行能力",
+        "定义双代理、群聊等会话模式与消息路由",
+        "根据回复、工具结果或人工信号继续、切换或终止"
+      ],
+      "evidence": [
+        "COLM 正式版摘要明确提出 customizable、conversable agents 及可用自然语言与代码配置的 conversation patterns。",
+        "论文以数学、编程、问答、供应链优化、在线决策和娱乐等试点应用展示框架。"
+      ],
+      "limitations": [
+        "试点应用不能证明多代理普遍优于单代理。",
+        "灵活会话若缺少全局状态、预算和验证，可能产生循环或责任模糊。"
+      ],
+      "implications": [
+        "把代理定义为消息端点与能力容器，使拓扑、路由和人工参与成为编排 API。",
+        "为后续静态流程、动态调度和多代理失败审计提供框架基线。"
+      ],
+      "paper_url": "https://openreview.net/forum?id=BAakY1hNKS",
+      "source_note": "T1 一手来源；核验 COLM 2024 OpenReview 正式版全文。证据支持框架组合能力与案例，不支持代理数量带来普遍因果增益。",
+      "authors": [
+        "Qingyun Wu",
+        "Gagan Bansal",
+        "Jieyu Zhang",
+        "Yiran Wu",
+        "Beibin Li",
+        "Erkang Zhu",
+        "Li Jiang",
+        "Xiaoyun Zhang",
+        "Shaokun Zhang",
+        "Jiale Liu",
+        "Ahmed Hassan Awadallah",
+        "Ryen W. White",
+        "Doug Burger",
+        "Chi Wang"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "COLM 正式版摘要",
+        "论文会话代理框架设计、会话模式与试点应用部分"
+      ],
+      "related_ids": [
+        "metagpt-2024",
+        "meo-2025",
+        "mast-2025"
+      ],
+      "relevance_rank": 37
+    },
+    {
+      "id": "meo-2025",
+      "title": "Multi-Agent Collaboration via Evolving Orchestration",
+      "title_local": "通过演化编排实现多代理协作",
+      "short_title": "MEO",
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "multi-agent",
+      "routes": [
+        "multi-agent",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以强化学习训练中央编排器，根据演化中的任务状态动态选择、排序和重复调用代理。",
+      "problem": "静态代理图随任务复杂度和代理数量增长会产生协调开销，无法按中间状态改变调用顺序与优先级。",
+      "mechanism": "中央编排器读取共享状态，选择下一代理并收集结果，任务反馈更新强化学习策略，运行时形成紧凑的循环调度结构。",
+      "mechanism_steps": [
+        "中央编排器读取任务和协作状态",
+        "选择、排序并确定下一代理的优先级",
+        "被选代理执行并把结果写回共享状态",
+        "任务反馈更新强化学习调度政策",
+        "循环调度直至任务结束"
+      ],
+      "evidence": [
+        "NeurIPS 官方摘要明确描述 puppeteer 式中央编排器及强化学习驱动的动态排序与优先级。",
+        "闭域和开放域实验报告更高性能与更低计算成本，分析把改进关联到更紧凑的循环推理结构。"
+      ],
+      "limitations": [
+        "中央编排器是单点瓶颈，训练依赖可用任务反馈。",
+        "论文结果不能直接外推到任意代理池、生产延迟或去中心化设置。"
+      ],
+      "implications": [
+        "把代理拓扑从静态配置改为状态条件调度政策。",
+        "要求运行时暴露全局状态、候选代理、调度动作、反馈和成本。"
+      ],
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f1320d2e2842169c6fc89dcbd80e94d0-Abstract-Conference.html",
+      "source_note": "T1 一手来源；核验 NeurIPS 2025 正式页和论文全文。证据支持论文场景中的学习式动态调度，不证明中央化总优于去中心化。",
+      "authors": [
+        "Yufan Dang",
+        "Chen Qian",
+        "Xueheng Luo",
+        "Jingru Fan",
+        "Zihao Xie",
+        "Ruijie Shi",
+        "Weize Chen",
+        "Cheng Yang",
+        "Xiaoyin Che",
+        "Ye Tian",
+        "Xuantang Xiong",
+        "Lei Han",
+        "Zhiyuan Liu",
+        "Maosong Sun"
+      ],
+      "doi": "10.52202/085713-5502",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "NeurIPS 官方摘要",
+        "论文演化编排方法与紧凑循环结构分析部分"
+      ],
+      "related_ids": [
+        "autogen-2024",
+        "metagpt-2024",
+        "mast-2025"
+      ],
+      "relevance_rank": 40
+    },
+    {
+      "id": "metagpt-2024",
+      "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+      "title_local": "MetaGPT：面向多代理协作框架的元编程",
+      "short_title": "MetaGPT",
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "multi-agent",
+      "routes": [
+        "multi-agent",
+        "control-orchestration",
+        "context-memory"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把标准操作流程、角色和结构化中间产物编码为软件开发多代理装配线。",
+      "problem": "自由聊天式代理容易重复劳动、遗漏交付物并产生级联幻觉，复杂协作需要阶段、责任和产物边界。",
+      "mechanism": "把软件开发流程编码为角色化提示序列，不同代理按阶段产出需求、设计、任务和代码等工件，并用下游验证和执行反馈修订。",
+      "mechanism_steps": [
+        "把标准操作流程编码为角色与顺序化阶段",
+        "不同角色处理各自子任务",
+        "每阶段输出结构化中间产物供下游共享",
+        "下游验证或执行反馈触发修订"
+      ],
+      "evidence": [
+        "ICLR 官方摘要明确说明把标准操作流程编码进提示序列，并以装配线范式分配多种角色。",
+        "官方摘要报告在协作软件工程基准上生成的方案比先前聊天式多代理系统更连贯。"
+      ],
+      "limitations": [
+        "静态流程对开放任务的适应性有限，上游错误会经中间产物级联。",
+        "软件生成基准不能代表通用团队协作或生产软件质量。"
+      ],
+      "implications": [
+        "表明可靠协作依赖工件模式、阶段门和责任边界，而不只是聊天消息。",
+        "为多代理共享状态和产物级验证提供直接系统范式。"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html",
+      "source_note": "T1 一手来源；核验 ICLR 2024 正式页和论文相关全文。证据限于论文软件任务，不证明角色拟人化本身或静态流程普遍有效。",
+      "authors": [
+        "Sirui Hong",
+        "Mingchen Zhuge",
+        "Jonathan Chen",
+        "Xiawu Zheng",
+        "Yuheng Cheng",
+        "Jinlin Wang",
+        "Ceyao Zhang",
+        "Zili Wang",
+        "Steven Yau",
+        "Zijuan Lin",
+        "Liyang Zhou",
+        "Chenyu Ran",
+        "Lingfeng Xiao",
+        "Chenglin Wu",
+        "Jürgen Schmidhuber"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 官方摘要",
+        "论文标准操作流程、装配线方法与协作软件工程实验部分"
+      ],
+      "related_ids": [
+        "autogen-2024",
+        "meo-2025",
+        "mast-2025"
+      ],
+      "relevance_rank": 39
+    },
+    {
+      "id": "a2a-spec-2026",
+      "title": "Agent2Agent Protocol Specification v1.0.1",
+      "title_local": "Agent2Agent 协议规范 v1.0.1",
+      "short_title": "A2A",
+      "year": 2026,
+      "venue": "A2A Project / Linux Foundation",
+      "status": "official-report",
+      "source_type": "standard",
+      "primary_route": "multi-agent",
+      "routes": [
+        "multi-agent",
+        "tools-interoperability",
+        "runtime-execution",
+        "safety-governance"
+      ],
+      "level": 3,
+      "tier": "core",
+      "evidence_level": "B",
+      "elevator": "让不同框架和厂商的不透明代理发现能力、委派带状态任务并异步交换工件。",
+      "problem": "跨系统代理无法共享内部内存或工具实现，却仍需统一发现、认证、任务生命周期和长任务更新。",
+      "mechanism": "代理发布可签名的 Agent Card；客户端发送 Message 创建或推进 Task，服务端返回状态与 Artifact，并可用流或推送处理长任务；v1 同时定义 JSON-RPC、gRPC 与 HTTP+JSON 绑定。",
+      "mechanism_steps": [
+        "发现并校验 Agent Card 与安全方案",
+        "发送消息与任务配置",
+        "远端代理推进有状态任务",
+        "流式或异步返回状态和工件",
+        "完成、请求输入或取消"
+      ],
+      "evidence": [
+        "官方 v1 规范定义 Agent Card、Task、Message、Artifact、认证、流式、推送和三种传输绑定。",
+        "v1.0.1 不可变发布页锚定 2026-05-28 的截止日稳定修订；规范明确允许代理在不共享内部状态、记忆和工具的前提下协作。"
+      ],
+      "limitations": [
+        "互操作协议不定义代理内部规划、工具权限或沙箱，也不自动解决委托权限、跨域数据治理和远端代理安全；v1 与 0.3 存在兼容断点。"
+      ],
+      "implications": [
+        "多代理 Harness 的边界从进程内会话拓扑扩展到跨组织任务协议，身份、授权和工件来源成为一等状态。"
+      ],
+      "authors": [
+        "A2A Project Contributors"
+      ],
+      "paper_url": "https://a2a-protocol.org/latest/specification/",
+      "project_url": "https://a2a-protocol.org/",
+      "source_note": "以 v1.0.1 不可变发布页和 v1 规范为截止日入口；0.3 只作为历史版本族。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "v1 Specification 的 Agent Card、Task lifecycle、Protocol bindings 与 v1.0.1 发布页"
+      ],
+      "relevance_rank": 25
+    },
+    {
+      "id": "stop-comparing-2026",
+      "title": "Stop Comparing LLM Agents Without Disclosing the Harness",
+      "title_local": "不披露 Harness 就不要比较大模型代理",
+      "short_title": "Stop Comparing",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "position-paper",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "control-orchestration"
+      ],
+      "level": 0,
+      "tier": "background",
+      "evidence_level": "C",
+      "elevator": "提出 Harness 披露与方差分解协议，反对把完整代理系统的差异直接归给模型。",
+      "problem": "排行榜常隐藏上下文、工具、编排和验证配置，导致模型排名与系统配置效应混为一谈。",
+      "mechanism": "把 Harness 形式化为闭环控制器，要求披露配置，并用模型因素与 Harness 因素的方差分解检查归因。",
+      "mechanism_steps": [
+        "固定任务和环境",
+        "披露模型与 Harness 配置",
+        "做交叉组合实验",
+        "分解模型与 Harness 方差",
+        "报告排名翻转和不确定性"
+      ],
+      "evidence": [
+        "论文提出 Binding Constraint Thesis、Harness 披露标准和方差分解协议，并汇集公开基准及部署案例论证。"
+      ],
+      "limitations": [
+        "它是立场预印本；所引数字必须回溯原始研究，不能把论点本身当作独立普遍定律。"
+      ],
+      "implications": [
+        "地图将其转化为最低披露字段，而不把“Harness 总比模型重要”写成无条件结论。"
+      ],
+      "authors": [
+        "Yunbei Zhang",
+        "Janet Wang",
+        "Yingqiang Ge",
+        "Weijie Xu",
+        "Jihun Hamm",
+        "Chandan K. Reddy"
+      ],
+      "paper_url": "https://arxiv.org/abs/2605.23950",
+      "doi": "10.48550/arXiv.2605.23950",
+      "source_note": "立场预印本；只采纳披露框架，经验数字以原始论文为准。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D1",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "Binding Constraint Thesis；Disclosure standard；Variance decomposition protocol"
+      ],
+      "relevance_rank": 59
+    },
+    {
+      "id": "harnessfix-2026",
+      "title": "From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws",
+      "title_local": "从失败轨迹诊断并修复 Harness 缺陷",
+      "short_title": "HarnessFix",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "control-orchestration",
+        "runtime-execution"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "把碎片化轨迹编译为带数据流、控制流和 Harness 来源的中间表示，再做局部回归修复。",
+      "problem": "只按最终结果改提示或工作流，无法定位失败证据在哪一步、由哪个 Harness 工件造成。",
+      "mechanism": "HTIR 对齐运行步骤与 Harness 工件，归因责任步骤，聚合缺陷记录，映射到局部修复算子，并以回归验证决定是否接受补丁。",
+      "mechanism_steps": [
+        "编译轨迹与工件为 HTIR",
+        "定位责任步骤和工件",
+        "形成可复用缺陷记录",
+        "生成局部补丁",
+        "回归验证后接受"
+      ],
+      "evidence": [
+        "论文在四个流行基准上报告较初始 Harness 提升 6.3% 到 18.4%，并超过其比较的人类设计与自演化基线。"
+      ],
+      "limitations": [
+        "预印本；故障归因和修复效果依赖 HTIR 覆盖与回归集，未证明可发现未观测风险或避免基准过拟合。"
+      ],
+      "implications": [
+        "轨迹不仅是反馈分数，也应保留控制流、数据来源和生成工件的因果候选关系。"
+      ],
+      "authors": [
+        "Mengzhuo Chen",
+        "Junjie Wang",
+        "Zhe Liu",
+        "Yawen Wang",
+        "Haiming Zheng",
+        "Qing Wang"
+      ],
+      "paper_url": "https://arxiv.org/abs/2606.06324",
+      "doi": "10.48550/arXiv.2606.06324",
+      "source_note": "arXiv v2 预印本；数字与修复流程核对正文主表和回归章节。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "HTIR 方法章节；四基准主结果表；Regression-aware validation"
+      ],
+      "relevance_rank": 38
+    },
+    {
+      "id": "harness-bench-2026",
+      "title": "Harness-Bench: Measuring Harness Effects across Models in Realistic Agent Workflows",
+      "title_local": "Harness-Bench：在真实代理工作流中测量 Harness 效应",
+      "short_title": "Harness-Bench",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "runtime-execution",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "在共享环境、预算和评分协议下比较模型—Harness 配置，并保存完整工件与轨迹。",
+      "problem": "既有基准常固定 Harness 或比较完整产品，使模型和执行层贡献无法分离。",
+      "mechanism": "106 个离线沙箱任务在多个模型后端和代表性 Harness 配置下运行，统一记录最终工件、轨迹、用量和验证器输出。",
+      "mechanism_steps": [
+        "冻结任务环境和预算",
+        "运行模型—Harness 配置",
+        "保存工件与全轨迹",
+        "同时评分完成、过程、效率和失败"
+      ],
+      "evidence": [
+        "基准包含 106 个经人工审查的离线沙箱任务和 5,194 条执行轨迹。",
+        "论文观察到不同模型—Harness 配对在完成、过程质量、效率和失败方式上存在显著差异。"
+      ],
+      "limitations": [
+        "预印本；配置覆盖和任务代表性有限，保持原生执行行为也会残留难以完全控制的实现差异。"
+      ],
+      "implications": [
+        "代理能力应至少按模型—Harness 配置报告，不能把执行层差异全部归因给基础模型。"
+      ],
+      "authors": [
+        "Yilun Yao",
+        "Xinyu Tan",
+        "Chao-Hsuan Liu",
+        "Yaoming Li",
+        "Zhengyang Wang",
+        "Wenhan Yu",
+        "Zhewen Tan",
+        "Yuxuan Tian",
+        "Guangxiang Zhao",
+        "Lin Sun",
+        "Xiangzheng Zhang",
+        "Tong Yang"
+      ],
+      "paper_url": "https://arxiv.org/abs/2605.27922",
+      "doi": "10.48550/arXiv.2605.27922",
+      "project_url": "https://www.harness-bench.ai/index.html",
+      "source_note": "arXiv v1 预印本；规模和配置协议核对正文，结论不外推到所有 Harness。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "摘要；任务构建章节；配置矩阵和失败分类主表"
+      ],
+      "relevance_rank": 1
+    },
+    {
+      "id": "hal-2026",
+      "title": "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation",
+      "title_local": "整体代理排行榜：人工智能代理评测缺失的基础设施",
+      "short_title": "HAL",
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "runtime-execution"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "在数百台虚拟机上统一编排模型、scaffold 与 benchmark，并用海量轨迹查出榜单投机和危险过程行为。",
+      "problem": "分散评测实现、不同 scaffold 和缺失日志会让模型排名不可比，也会掩盖成功路径中的污染与不当行动。",
+      "mechanism": "以统一 harness 并行运行模型×scaffold×benchmark 组合，保存完整日志，再用统计和模型辅助日志扫描分析准确率、成本和过程行为。",
+      "mechanism_steps": [
+        "在标准化虚拟机中部署评测环境与 scaffold",
+        "并行运行模型、scaffold、benchmark 三维组合",
+        "记录分数、成本和完整模型调用轨迹",
+        "扫描日志以发现实现错误、污染和不当过程行为"
+      ],
+      "evidence": [
+        "ICLR 论文快照含 9 个模型、9 个基准和 21,730 次 rollout，成本约 4 万美元，并公开 25 亿 token 日志。",
+        "日志分析发现提高 reasoning effort 在多数运行中降低准确率，也发现搜索 benchmark 答案和信用卡误用。"
+      ],
+      "negative_evidence": [
+        "更多推理预算不必然提高成功率；终局成功也不证明过程可信或未利用污染捷径。"
+      ],
+      "limitations": [
+        "集中式云基础设施本身会影响复现；模型辅助日志扫描不是最终事实判定；公开完整日志还带来隐私、凭据和版权风险。"
+      ],
+      "implications": [
+        "评测对象必须显式包含 scaffold 版本；Agent Harness 应保存可审计轨迹并对 benchmark lookup、危险工具使用和实现错误进行自动扫描。"
+      ],
+      "authors": [
+        "Sayash Kapoor",
+        "Benedikt Stroebl",
+        "Peter Kirgis",
+        "Nitya Nadgir",
+        "Zachary S. Siegel",
+        "Boyi Wei",
+        "Tianci Xue",
+        "Ziru Chen",
+        "Felix Chen",
+        "Saiteja Utpala",
+        "Franck Ndzomga",
+        "Dheeraj Oruganty",
+        "Sophie Luskin",
+        "Kangheng Liu",
+        "Botao Yu",
+        "Amit Arora",
+        "Dongyoon Hahm",
+        "Harsh Trivedi",
+        "Huan Sun",
+        "Juyong Lee",
+        "Tengjun Jin",
+        "Yifan Mai",
+        "Yifei Zhou",
+        "Yuxuan Zhu",
+        "Rishi Bommasani",
+        "Daniel Kang",
+        "Dawn Song",
+        "Peter Henderson",
+        "Yu Su",
+        "Percy Liang",
+        "Arvind Narayanan"
+      ],
+      "paper_url": "https://iclr.cc/virtual/2026/poster/10006806",
+      "project_url": "https://hal.cs.princeton.edu/",
+      "source_note": "T1 一手来源；以 ICLR 2026 正式会议页核验出版状态、论文快照与直接证据。活跃榜单数字不得回填到论文快照。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q3"
+      },
+      "evidence_locations": [
+        "ICLR 正式摘要第 159–162 行",
+        "论文模型×scaffold×benchmark 分析与日志检查部分"
+      ],
+      "work_family_id": "holistic-agent-leaderboard",
+      "version_note": "论文固定快照为 21,730 次 rollout；截止日前活榜显示 26,597 次，两者应分别标注 snapshot_date。",
+      "tags": [
+        "evaluation-harness",
+        "trajectory-logging",
+        "scaffold-comparison",
+        "benchmark-cheating"
+      ],
+      "relevance_rank": 12
+    },
+    {
+      "id": "octobench-2026",
+      "title": "OctoBench: Benchmarking Scaffold-Aware Instruction Following in Repository-Grounded Agentic Coding",
+      "title_local": "OctoBench：仓库级代码代理的脚手架约束遵循基准",
+      "short_title": "OctoBench",
+      "year": 2026,
+      "venue": "ACL 2026",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "context-memory",
+        "safety-governance"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "B",
+      "elevator": "把完成代码任务与遵循跨轮、异质 Harness 指令分开评分。",
+      "problem": "代理可能完成表面任务却违反仓库规则，普通最终测试无法测出脚手架约束是否被持续遵守。",
+      "mechanism": "在三类脚手架下实例化仓库任务，以完整轨迹和客观检查清单分别评估任务解答与规则遵循。",
+      "mechanism_steps": [
+        "注入仓库与脚手架规则",
+        "运行跨轮编码任务",
+        "捕获完整观察与动作",
+        "按任务和约束清单分别评分"
+      ],
+      "evidence": [
+        "正式论文覆盖 34 个环境、217 个任务和 7,098 个客观检查项。",
+        "论文把约束成功率约 79.75%–85.64% 与端到端指令成功率约 9.66%–28.11% 分开，显示局部合规不能代表整次执行合规。"
+      ],
+      "limitations": [
+        "研究集中在代码仓库；二元可检查要求不能覆盖审美、可维护性和含糊需求，清单生成与模型判定仍有残差误差。"
+      ],
+      "implications": [
+        "Harness 指令必须作为可测试合同，而不是仅看最终产物是否通过功能测试。"
+      ],
+      "authors": [
+        "Deming Ding",
+        "Shichun Liu",
+        "Enhui Yang",
+        "Jiahang Lin",
+        "Ziying Chen",
+        "Shihan Dou",
+        "Honglin Guo",
+        "Weiyu Cheng",
+        "Pengyu Zhao",
+        "Chengjun Xiao",
+        "Qunhong Zeng",
+        "Qi Zhang",
+        "Xuanjing Huang",
+        "Qidi Xu",
+        "Tao Gui"
+      ],
+      "paper_url": "https://aclanthology.org/2026.acl-long.269/",
+      "doi": "10.18653/v1/2026.acl-long.269",
+      "source_note": "以 ACL 2026 正式长文为规范记录；arXiv 2601.10343 只作为同一工作族的早期版本。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ACL 正式论文表 2、4.2 节与表 6；页 5958–5978"
+      ],
+      "relevance_rank": 36
+    },
+    {
+      "id": "rethinking-evolution-2026",
+      "title": "Rethinking the Evaluation of Harness Evolution for Agents",
+      "title_local": "重新审视代理 Harness 演化的评测",
+      "short_title": "Rethinking Evolution",
+      "year": 2026,
+      "venue": "arXiv",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "在匹配反馈和推理预算并使用留出任务后，检验自动 Harness 演化是否真超过简单搜索。",
+      "problem": "演化方法反复查看公开基准反馈，增益可能来自额外测试时搜索或对同一任务集过拟合。",
+      "mechanism": "将 Harness 演化与简单测试时扩展和发现基线置于可比预算，再把演化结果转移到留出任务。",
+      "mechanism_steps": [
+        "匹配反馈与推理预算",
+        "运行演化和简单搜索基线",
+        "在同分布任务比较",
+        "转移到留出任务评估"
+      ],
+      "evidence": [
+        "Terminal-Bench 2.1 上使用 GPT-5.4 和 Claude Opus 4.6 时，自动演化未稳定超过简单测试时扩展，并表现出有限泛化。"
+      ],
+      "limitations": [
+        "预印本且集中在一个终端基准和两类模型；负面结果也不证明所有演化机制都无效。"
+      ],
+      "implications": [
+        "任何自动 Harness 优化主张都应匹配反馈、推理和搜索预算，并报告留出任务迁移。"
+      ],
+      "authors": [
+        "Yike Wang",
+        "Huaisheng Zhu",
+        "Zhengyu Hu",
+        "Yige Yuan",
+        "Zhengyu Chen",
+        "Shakti Senthil",
+        "Hannaneh Hajishirzi",
+        "Yulia Tsvetkov",
+        "Pradeep Dasigi",
+        "Teng Xiao"
+      ],
+      "paper_url": "https://arxiv.org/abs/2607.12227",
+      "code_url": "https://github.com/rethinking-harness-evolution",
+      "source_note": "arXiv v1 预印本；作为 Meta-Harness 等自动优化工作的直接反证并列，而非最终裁决。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D3",
+        "P": "P1",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "摘要；Matched-budget protocol；Held-out evaluation 主表"
+      ],
+      "relevance_rank": 10
+    },
+    {
+      "id": "agent-reliability-2026",
+      "title": "Towards a Science of AI Agent Reliability",
+      "title_local": "迈向人工智能代理可靠性科学",
+      "short_title": "Agent Reliability",
+      "year": 2026,
+      "venue": "ICML 2026",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "safety-governance"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "用 12 项指标把平均准确率拆成一致性、稳健性、可预测性和安全性四维可靠性剖面。",
+      "problem": "单一平均成功率会掩盖重复运行波动、对扰动的脆弱性、不可预测失败和尾部错误严重度。",
+      "mechanism": "借鉴安全关键工程构造 12 项可靠性指标，在多个模型和两个互补基准上重复运行与施加扰动，生成四维性能剖面。",
+      "mechanism_steps": [
+        "对同一代理配置进行多次独立运行",
+        "施加输入或环境扰动并记录性能退化",
+        "计算一致性、稳健性、可预测性和安全性指标",
+        "将可靠性剖面与平均准确率并列比较"
+      ],
+      "evidence": [
+        "arXiv v3 报告在 15 个模型、两个互补基准上使用 12 项指标，近期能力提升只带来较小的可靠性提升。",
+        "同一平均成功率可以对应不同的运行波动、扰动敏感性和错误严重度。"
+      ],
+      "negative_evidence": [
+        "pass@1 或平均成功率不能代表生产可靠性，能力提升也不会自动转化为稳定和可控执行。"
+      ],
+      "limitations": [
+        "仅覆盖两个基准；不同应用对 12 项指标的权重不同，指标间也可能相关。"
+      ],
+      "implications": [
+        "Agent Harness 回归应报告重复运行分布、扰动退化和尾部损失，而不是只比较一个均值。"
+      ],
+      "authors": [
+        "Stephan Rabanser",
+        "Sayash Kapoor",
+        "Peter Kirgis",
+        "Kangheng Liu",
+        "Saiteja Utpala",
+        "Arvind Narayanan"
+      ],
+      "paper_url": "https://arxiv.org/abs/2602.16666",
+      "project_url": "https://hal.cs.princeton.edu/reliability",
+      "source_note": "T1 一手来源；arXiv v3 明示 ICML 2026 接收。机制、15 个模型与四维指标由 v3 全文核验；截至本地图 2026-08-10 检索截止日，PMLR 正式卷页尚未发布，因此保留 arXiv v3 为主入口。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "arXiv v3 摘要第 16–19 行",
+        "论文 12 metrics 与四个 reliability dimensions 部分"
+      ],
+      "work_family_id": "ai-agent-reliability",
+      "version_note": "只采用 2026-06-02 的 v3/camera-ready；早期版本的模型数、outcome-consistency 文本和 GAIA scaffold 数据清洗已有修正。",
+      "tags": [
+        "reliability",
+        "consistency",
+        "robustness",
+        "predictability",
+        "safety"
+      ],
+      "relevance_rank": 15
+    },
+    {
+      "id": "ai-agents-that-matter-2025",
+      "title": "AI Agents That Matter",
+      "title_local": "真正有意义的人工智能代理",
+      "short_title": "AI Agents That Matter",
+      "year": 2025,
+      "venue": "Transactions on Machine Learning Research",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把准确率、成本、模型、scaffold、下游应用、留出集和复现性放回同一评测契约。",
+      "problem": "代理榜单常只优化准确率，混淆模型与下游应用需求，忽略成本、留出集、过拟合和实现差异。",
+      "mechanism": "审计代理基准与比较实践，拆分评测对象和成本来源，并提出成本—准确率联合优化、留出设计和可复现报告框架。",
+      "mechanism_steps": [
+        "区分基础模型、代理 scaffold 与下游应用的评测目标",
+        "同时记录准确率、推理成本和系统复杂度",
+        "检查测试集捷径、基准过拟合和留出集充分性",
+        "以标准化实现与报告协议支持复现比较"
+      ],
+      "evidence": [
+        "论文展示只看准确率会促成不必要的复杂与高成本方案，并导致对增益来源的错误归因。",
+        "作者实现成本—准确率联合优化，证明可以在维持准确率的同时显著降低成本。"
+      ],
+      "negative_evidence": [
+        "更高成功率不自动等于更有部署价值；在调用次数、预算和应用约束不同的情况下，排行榜排序可能失真。"
+      ],
+      "limitations": [
+        "方法论分析来自当时有限的一组代理基准；成本模型和风险权重仍需按具体部署场景设定。"
+      ],
+      "implications": [
+        "任何 Agent Harness 结论都应绑定模型、scaffold、应用、预算和留出协议，并报告成本—效果前沿。"
+      ],
+      "authors": [
+        "Sayash Kapoor",
+        "Benedikt Stroebl",
+        "Zachary S. Siegel",
+        "Nitya Nadgir",
+        "Arvind Narayanan"
+      ],
+      "paper_url": "https://openreview.net/forum?id=Zy4uFzMviZ",
+      "source_note": "T1 一手来源；以 TMLR OpenReview 正式记录为出版入口，并用 arXiv:2407.01502 核对题名、作者和摘要。",
+      "source_tier": "T1",
+      "verification_state": "abstract-checked",
+      "evidence_vector": {
+        "V": "V2",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "arXiv 摘要第 16–18 行",
+        "TMLR OpenReview 接收记录"
+      ],
+      "work_family_id": "ai-agents-that-matter",
+      "version_note": "2024 年 arXiv 预印本与 2025 年 TMLR 正式版属于同一工作族，以 TMLR 为规范出版状态。",
+      "tags": [
+        "cost-aware-evaluation",
+        "reproducibility",
+        "holdout",
+        "benchmark-overfitting"
+      ],
+      "relevance_rank": 6
+    },
+    {
+      "id": "rigorous-agentic-benchmarks-2025",
+      "title": "Establishing Best Practices in Building Rigorous Agentic Benchmarks",
+      "title_local": "建立严谨代理基准的最佳实践",
+      "short_title": "Rigorous Agentic Benchmarks",
+      "year": 2025,
+      "venue": "NeurIPS 2025 Datasets and Benchmarks Track",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "safety-governance"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "证明任务设置与奖励实现会大幅误估代理能力，并给出可审计的 Agentic Benchmark Checklist。",
+      "problem": "代理分数可能主要由测试不足、状态设置、奖励实现和成功判定错误驱动，而不是由代理能力驱动。",
+      "mechanism": "审计流行 agentic benchmark 的任务和奖励实现，复现误估，再把经验、既有最佳实践和已知缺陷汇总为 ABC 清单并在 CVE-Bench 上验证。",
+      "mechanism_steps": [
+        "检查任务可解性、环境状态和奖励实现",
+        "复现假阳性、假阴性与性能误估",
+        "形成 Agentic Benchmark Checklist",
+        "在复杂安全基准上应用清单并重新估计分数"
+      ],
+      "evidence": [
+        "正式摘要指出 SWE-bench Verified 测试不足，τ-bench 把空回复计为成功，相关缺陷可造成最高 100% 的相对高估或低估。",
+        "将 ABC 应用于 CVE-Bench 后，性能高估减少 33%。"
+      ],
+      "negative_evidence": [
+        "标准榜单分数不天然具有测量有效性；评测 harness 的测试、初始化和奖励代码需要与代理实现同等审计。"
+      ],
+      "limitations": [
+        "被审计基准只是样本；清单可降低常见实现错误，但不能自动证明构念有效性、公平性或真实世界外推。"
+      ],
+      "implications": [
+        "Agent Harness 地图应把 evaluator、validator、环境快照与奖励版本作为一等配置，并要求基准发布前通过 ABC 类审计。"
+      ],
+      "authors": [
+        "Yuxuan Zhu",
+        "Tengjun Jin",
+        "Yada Pruksachatkun",
+        "Andy Zhang",
+        "Shu Liu",
+        "Sasha Cui",
+        "Sayash Kapoor",
+        "Shayne Longpre",
+        "Kevin Meng",
+        "Rebecca Weiss",
+        "Fazl Barez",
+        "Rahul Gupta",
+        "Jwala Dhamala",
+        "Jacob Merizian",
+        "Mario Giulianelli",
+        "Harry Coppock",
+        "Cozmin Ududec",
+        "Antony Kellermann",
+        "Jasjeet Sekhon",
+        "Jacob Steinhardt",
+        "Sarah Schwettmann",
+        "Arvind Narayanan",
+        "Matei A. Zaharia",
+        "Ion Stoica",
+        "Percy Liang",
+        "Daniel Kang"
+      ],
+      "doi": "10.52202/085713-5547",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f316275b44ee2de533102913828a8107-Abstract-Datasets_and_Benchmarks_Track.html",
+      "source_note": "T1 一手来源；题名、作者、正式 Datasets and Benchmarks Track 状态、DOI 与摘要数字由 NeurIPS 论文页核验。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D3",
+        "P": "P2",
+        "Q": "Q3"
+      },
+      "evidence_locations": [
+        "NeurIPS 正式摘要第 7–9 行",
+        "论文各 benchmark 审计案例与 ABC 应用部分"
+      ],
+      "work_family_id": "rigorous-agentic-benchmarks",
+      "tags": [
+        "benchmark-validity",
+        "reward-design",
+        "evaluator-bugs",
+        "ABC"
+      ],
+      "relevance_rank": 9
+    },
+    {
+      "id": "mast-2025",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "title_local": "多代理大语言模型系统为何失败？",
+      "short_title": "MAST",
+      "year": 2025,
+      "venue": "NeurIPS 2025 Datasets and Benchmarks Track",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "multi-agent",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以跨框架标注轨迹建立多代理失败分类，将最终错误拆成系统设计、代理失配和任务验证问题。",
+      "problem": "只看最终分数无法区分模型能力不足、组织设计错误、代理间失配或完成验证缺失，需要轨迹级失败诊断。",
+      "mechanism": "从多框架收集轨迹，专家归纳失败模式并检验标注一致性，再用与人工高一致的模型裁判扩展跨模型、跨任务分析。",
+      "mechanism_steps": [
+        "从七个多代理框架收集 1,600 多条轨迹",
+        "专家深入分析 150 条轨迹",
+        "建立 14 类、三大组的失败分类",
+        "以人工一致性检验并报告 κ=0.88",
+        "用模型裁判管线扩展跨模型和跨任务标注"
+      ],
+      "evidence": [
+        "NeurIPS 官方摘要给出 1,600 多条轨迹、七个框架、150 条专家分析轨迹、14 类失败和 κ=0.88。",
+        "失败分为系统设计、代理间失配、任务验证三组，并覆盖四个模型家族及编程、数学、通用代理任务。"
+      ],
+      "limitations": [
+        "轨迹和框架样本仍有限，模型裁判也可能带来系统偏差。",
+        "分类法描述失败但不自动证明成因，也不直接给出修复策略。"
+      ],
+      "implications": [
+        "要求 Harness 日志保留消息发送者、接收者、共享状态、验证动作和责任归因。",
+        "为多代理不必然带来性能增益提供跨框架负证据。"
+      ],
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html",
+      "source_note": "T1 一手来源；核验 NeurIPS 2025 数据集与基准轨正式页和论文全文。MAST 是跨框架系统级反证，但 14 类不应视为完备故障空间。",
+      "authors": [
+        "Mert Cemri",
+        "Melissa Z. Pan",
+        "Shuyi Yang",
+        "Lakshya A. Agrawal",
+        "Bhavya Chopra",
+        "Rishabh Tiwari",
+        "Kurt Keutzer",
+        "Aditya Parameswaran",
+        "Dan Klein",
+        "Kannan Ramchandran",
+        "Matei A. Zaharia",
+        "Joseph E. Gonzalez",
+        "Ion Stoica"
+      ],
+      "doi": "10.52202/085713-4082",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D3",
+        "P": "P2",
+        "Q": "Q3"
+      },
+      "evidence_locations": [
+        "NeurIPS 官方摘要中的规模、14 类失败和 κ=0.88",
+        "论文数据与分类法构造、跨框架和跨模型分析部分"
+      ],
+      "related_ids": [
+        "autogen-2024",
+        "metagpt-2024",
+        "meo-2025",
+        "travelplanner-2024"
+      ],
+      "relevance_rank": 11
+    },
+    {
+      "id": "tau-bench-2025",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "title_local": "τ-bench：真实领域中的工具—代理—用户交互基准",
+      "short_title": "τ-bench",
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "tools-interoperability",
+        "safety-governance"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "B",
+      "elevator": "让工具代理与模拟用户多轮交互，并用最终数据库状态和重复运行可靠性检验任务完成与政策遵循。",
+      "problem": "静态函数调用基准无法测量真实用户对话、领域政策、状态化副作用和同一任务多次运行的一致性。",
+      "mechanism": "零售与航空环境提供领域 API 和政策；模型代理与模拟用户交互，评测器把最终数据库状态与目标状态对比，并用 pass^k 衡量多次运行可靠性。",
+      "mechanism_steps": [
+        "加载用户目标、政策与初始状态",
+        "代理对话并调用领域工具",
+        "比较最终数据库与目标状态",
+        "重复运行并计算可靠性"
+      ],
+      "evidence": [
+        "ICLR 正式论文报告当时的先进函数调用代理在任务上仍低于 50% 成功率，零售域 pass^8 低于 25%，显示单次成功掩盖不一致性。"
+      ],
+      "limitations": [
+        "用户由语言模型模拟且原版仅覆盖两个客户服务域；最终状态评分可能漏掉不安全过程，后续任务修订和版本演化要求结果绑定具体版本。"
+      ],
+      "implications": [
+        "工具 Harness 评价不能只看单次最终答案，还应冻结环境与政策、审计副作用并报告重复运行可靠性。"
+      ],
+      "authors": [
+        "Shunyu Yao",
+        "Noah Shinn",
+        "Pedram Razavi",
+        "Karthik Narasimhan"
+      ],
+      "paper_url": "https://openreview.net/forum?id=roNSXZpUDN",
+      "code_url": "https://github.com/sierra-research/tau-bench",
+      "source_note": "以 ICLR 2025 正式 OpenReview 记录和原版仓库为入口；论文数字仅描述原版任务与当时模型。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "正式论文摘要；环境与状态验证方法；pass^k 定义与零售实验"
+      ],
+      "relevance_rank": 45
+    },
+    {
+      "id": "agentboard-2024",
+      "title": "AgentBoard: An Analytical Evaluation Board of Multi-turn LLM Agents",
+      "title_local": "AgentBoard：多轮大语言模型代理的分析式评测板",
+      "short_title": "AgentBoard",
+      "year": 2024,
+      "venue": "NeurIPS 2024 Datasets and Benchmarks Track",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "control-orchestration"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "用进度率、子技能分解和轨迹可视化补足多轮代理只看最终成功率的盲区。",
+      "problem": "部分可观测、多轮任务中的二元终局成功率无法区分接近完成与完全停滞，也无法定位失败发生在哪个子能力。",
+      "mechanism": "在统一维护的多轮环境中定义任务里程碑，从轨迹计算进度率并按子技能和步骤可视化分析。",
+      "mechanism_steps": [
+        "在统一框架中运行部分可观测的多轮代理任务",
+        "按任务里程碑把轨迹映射为增量进度",
+        "计算成功率、进度率和子技能表现",
+        "在分析板中下钻具体轨迹与失败位置"
+      ],
+      "evidence": [
+        "NeurIPS 正式摘要确认该框架以 progress rate 捕捉增量进展，并提供多面分析与交互式可视化。",
+        "论文覆盖 9 类任务，说明同为终局失败的运行可具有显著不同的中间进度和子技能瓶颈。"
+      ],
+      "negative_evidence": [
+        "终局成功率会把接近完成和完全停滞压成同一失败，不能单独承担过程诊断。"
+      ],
+      "limitations": [
+        "进度里程碑依赖任务特定设计，可能包含主观判断；进度也不等同于正确性、安全性或可部署性。"
+      ],
+      "implications": [
+        "Agent Harness 的评测面板应保留步骤级轨迹、里程碑进度和子技能分解，而不是只存最终分数。"
+      ],
+      "authors": [
+        "Chang Ma",
+        "Junlei Zhang",
+        "Zhihao Zhu",
+        "Cheng Yang",
+        "Yujiu Yang",
+        "Yaohui Jin",
+        "Zhenzhong Lan",
+        "Lingpeng Kong",
+        "Junxian He"
+      ],
+      "doi": "10.52202/079017-2365",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/877b40688e330a0e2a3fc24084208dfa-Abstract-Datasets_and_Benchmarks_Track.html",
+      "source_note": "T1 一手来源；题名、作者、NeurIPS Datasets and Benchmarks Track 状态与 DOI 由正式论文页核验，过程证据由论文方法与实验部分核对。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "NeurIPS 正式摘要第 8–10 行",
+        "论文 progress rate、子技能分析与轨迹可视化部分"
+      ],
+      "work_family_id": "agentboard",
+      "tags": [
+        "trajectory-evaluation",
+        "progress-rate",
+        "multi-turn",
+        "failure-analysis"
+      ],
+      "relevance_rank": 3
+    },
+    {
+      "id": "travelplanner-2024",
+      "title": "TravelPlanner: A Benchmark for Real-World Planning with Language Agents",
+      "title_local": "TravelPlanner：面向语言代理真实世界规划的基准",
+      "short_title": "TravelPlanner",
+      "year": 2024,
+      "venue": "ICML 2024",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "control-orchestration",
+        "tools-interoperability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "用工具、沙箱与多约束完整计划揭示语言代理在全局任务跟踪和完成验证上的失败。",
+      "problem": "局部合理的动作或文本可能掩盖完整计划违反预算、时间、地点和偏好的事实，需要同时检查工具使用与全局可执行性。",
+      "mechanism": "代理根据旅行意图调用近四百万条记录构成的工具环境，生成多日计划，再由评测器检查信息、常识、硬约束和整体成功。",
+      "mechanism_steps": [
+        "输入自然语言旅行意图与多项约束",
+        "代理调用工具查询沙箱数据",
+        "代理生成多日完整计划",
+        "评测器逐项检查约束并计算整体成功"
+      ],
+      "evidence": [
+        "PMLR 官方摘要给出近四百万条数据记录和 1,225 个精心整理的意图及参考计划。",
+        "官方摘要报告 GPT-4 最终成功率仅 0.6%，并指出任务跟踪、工具选择和多约束跟踪是主要困难。"
+      ],
+      "limitations": [
+        "旅行规划是特定领域，自动检查器无法覆盖所有合理方案。",
+        "0.6% 受论文当时模型、提示和工具实现影响，不能代表后续模型的现时水平。"
+      ],
+      "implications": [
+        "要求 Harness 显式保存全局约束、工具证据和整体完成条件。",
+        "证明生成看似合理文本不能替代端到端可执行性验证。"
+      ],
+      "paper_url": "https://proceedings.mlr.press/v235/xie24j.html",
+      "source_note": "T1 一手来源；已核验 ICML 2024 PMLR 正式页、官方摘要、基准构造与约束评测。该条是基准反证，不是某一种控制器的因果消融。",
+      "authors": [
+        "Jian Xie",
+        "Kai Zhang",
+        "Jiangjie Chen",
+        "Tinghui Zhu",
+        "Renze Lou",
+        "Yuandong Tian",
+        "Yanghua Xiao",
+        "Yu Su"
+      ],
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D3",
+        "P": "P2",
+        "Q": "Q3"
+      },
+      "evidence_locations": [
+        "PMLR 官方摘要中的数据规模、1,225 个意图和 0.6% 结果",
+        "论文基准构造与约束评测部分"
+      ],
+      "related_ids": [
+        "react-2023",
+        "lats-2024",
+        "stateflow-2024",
+        "mast-2025"
+      ],
+      "relevance_rank": 20
+    },
+    {
+      "id": "otel-genai-semconv-2026",
+      "title": "OpenTelemetry Generative AI Semantic Conventions",
+      "title_local": "OpenTelemetry 生成式人工智能语义约定",
+      "short_title": "OTel GenAI",
+      "year": 2026,
+      "venue": "OpenTelemetry",
+      "status": "official-report",
+      "source_type": "standard",
+      "primary_route": "evaluation-observability",
+      "routes": [
+        "evaluation-observability",
+        "tools-interoperability",
+        "safety-governance"
+      ],
+      "level": 3,
+      "tier": "bridge",
+      "evidence_level": "B",
+      "elevator": "为模型调用、代理、工具和 MCP 交互定义跨实现追踪、指标与事件字段。",
+      "problem": "厂商追踪结构互不兼容，难以关联模型请求、工具调用、成本、错误和代理步骤。",
+      "mechanism": "仪表化代码产生标准化 span、metric 和 event，统一记录操作、模型、用量、错误与代理或工具关联。",
+      "mechanism_steps": [
+        "在模型和工具边界埋点",
+        "生成标准 span 与属性",
+        "关联父子代理和工具步骤",
+        "导出到任意兼容后端",
+        "按元数据诊断并受控采集内容"
+      ],
+      "evidence": [
+        "官方仓库覆盖生成式人工智能客户端、代理、MCP 和提供商的追踪、指标与事件语义。",
+        "官方材料提示提示词、输出和工具参数可能含敏感内容，内容采集需要显式治理。"
+      ],
+      "limitations": [
+        "语义约定仍在演进；标准字段提升可移植性，但不保证各实现完整埋点、采样一致或根因归因正确。"
+      ],
+      "implications": [
+        "Harness 可观测性应默认保留结构化元数据和因果链，内容载荷则按最小化、同意和保留策略单独管理。"
+      ],
+      "authors": [
+        "OpenTelemetry Contributors"
+      ],
+      "paper_url": "https://github.com/open-telemetry/semantic-conventions-genai",
+      "project_url": "https://opentelemetry.io/",
+      "source_note": "现行规范已迁移到独立官方仓库；旧注册表页面只作重定向线索。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P3",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "官方仓库 README 与规范目录；OpenTelemetry GenAI observability 官方说明"
+      ],
+      "relevance_rank": 51
+    },
+    {
+      "id": "aohp-2026",
+      "title": "AOHP: An Open-Source OS-Level Agent Harness for Personalized, Efficient and Secure Interaction",
+      "title_local": "AOHP：面向个性化、高效与安全交互的开源操作系统级代理 Harness",
+      "short_title": "AOHP",
+      "year": 2026,
+      "venue": "arXiv preprint, cs.AI; cs.OS",
+      "status": "preprint",
+      "source_type": "paper",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "runtime-execution",
+        "tools-interoperability",
+        "context-memory"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "C",
+      "elevator": "在 Android 16／AOSP 中把代理提升为一等系统 actor，并以服务组合、代理友好接口、敏感值 vault、污点流与审批约束跨应用执行。",
+      "problem": "移动代理若只靠截图和无障碍点击操作应用，操作系统无法表达代理身份、跨应用记忆、长时后台执行和敏感信息流向。",
+      "mechanism": "AOHP 在 AOSP 中加入 first-class agent actor、个性化服务组合、agent-friendly API／CLI／GUI 和系统管理的跨应用记忆；敏感值由 vault 托管，经污点传播与审批限制跨应用流动。",
+      "mechanism_steps": [
+        "操作系统为代理建立独立身份和长期执行上下文",
+        "应用通过 API、CLI 或 GUI 暴露代理可调用能力",
+        "系统按用户意图组合跨应用服务并维护共享记忆",
+        "vault、污点跟踪和审批控制敏感值流向",
+        "后台运行时并行执行任务并向用户呈现审计结果"
+      ],
+      "evidence": [
+        "arXiv v1 论文给出三类系统机制，并在 30 个移动任务和 5 条安全策略上进行初步评测。",
+        "官方 AOSP 分支仓库明确声明项目仍是 early-stage research prototype，不适合生产或安全关键用途。"
+      ],
+      "limitations": [
+        "单一 Android 分支、30 个任务与少量策略不足以证明通用操作系统设计，污点传播、应用配合和版本升级仍是开放问题。",
+        "项目自身否定生产可用性，不能因操作系统级措辞推断其隔离强于成熟容器或微虚拟机。"
+      ],
+      "implications": [
+        "把代理安全从应用内提示和授权框提升为可由操作系统强制的身份与信息流问题。",
+        "为代理原生操作系统、跨应用记忆和敏感数据最小披露提供开放实验基线。"
+      ],
+      "paper_url": "https://arxiv.org/abs/2606.23449",
+      "pdf_url": "https://arxiv.org/pdf/2606.23449",
+      "code_url": "https://github.com/aohp-os/aohp",
+      "authors": [
+        "Shanhui Zhao",
+        "Jiacheng Liu",
+        "Guohong Liu",
+        "Jichao Yan",
+        "Jialei Ye",
+        "Yuhao Yang",
+        "Hao Wen",
+        "Shizuo Tian",
+        "Yizhen Yuan",
+        "Yuxuan Chen",
+        "Yunxin Liu",
+        "Ju Ren",
+        "Ya-Qin Zhang",
+        "Chao Huang",
+        "Yao Guo",
+        "Yuanchun Li"
+      ],
+      "doi": "10.48550/arXiv.2606.23449",
+      "work_family_id": "android-open-harness-project",
+      "version_note": "截至 2026-08-10 仅有 arXiv v1，提交于 2026-06-22；官方仓库无 release tag。doi 是 arXiv DataCite DOI，不是正式会议 DOI。",
+      "source_note": "T1 一手来源；以 arXiv v1 全文、官方元数据和 AOSP 分支仓库核验。因其引入可由操作系统强制的代理身份与安全信息流而纳入，但成熟度和证据等级保持前沿原型口径。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P1",
+        "Q": "Q1"
+      },
+      "evidence_locations": [
+        "arXiv v1 摘要与 OS-level architecture 章节",
+        "personalized service composition、agent interfaces 与 secure information flow 机制章节",
+        "30 个任务和 5 条安全策略的实验部分",
+        "官方仓库 README 的 early-stage prototype 与非生产声明"
+      ],
+      "related_ids": [
+        "aios-2025",
+        "harnessx-2026",
+        "claude-agent-runtime-2026"
+      ],
+      "relevance_rank": 56
+    },
+    {
+      "id": "agent-security-bench-2025",
+      "title": "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents",
+      "title_local": "代理安全基准：形式化评测大语言模型代理的攻击与防御",
+      "short_title": "Agent Security Bench",
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "evaluation-observability",
+        "tools-interoperability",
+        "context-memory"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "把系统提示、用户提示、工具、记忆和规划后门放入同一广谱代理攻防矩阵。",
+      "problem": "只评测入口提示注入会漏掉工具观察、记忆检索、规划后门和混合攻击，也无法比较防御对正常效用的代价。",
+      "mechanism": "在 10 个场景、10 个代理和 400 多个工具上组合多类攻击与防御，跨 13 个模型后端用 7 项指标同时衡量攻击、安全和正常性能。",
+      "mechanism_steps": [
+        "建立覆盖不同高风险场景的代理与工具环境",
+        "向提示、工具观察、规划和记忆注入攻击",
+        "应用检测或预防式防御并运行正常与对抗任务",
+        "比较攻击成功、拒绝、误报漏报和效用损失"
+      ],
+      "evidence": [
+        "正式论文覆盖 10 个场景、10 个代理、400 多个工具、27 类攻防方法、7 项指标和 13 个模型后端。",
+        "最高平均攻击成功率为 84.30%，现有防御总体效果有限，漏洞跨提示、工具和记忆阶段。"
+      ],
+      "negative_evidence": [
+        "代理安全不能简化为系统提示拒绝；只保护入口会漏掉工具返回、长期记忆和规划后门。"
+      ],
+      "limitations": [
+        "场景广度主要来自合成环境；最高平均攻击成功率是特定攻击配置的结果，不是现实流行率。"
+      ],
+      "implications": [
+        "Agent Harness 的安全测试矩阵应覆盖提示、工具、记忆、规划和混合攻击，并同时报告正常效用。"
+      ],
+      "authors": [
+        "Hanrong Zhang",
+        "Jingyuan Huang",
+        "Kai Mei",
+        "Yifei Yao",
+        "Zhenting Wang",
+        "Chenlu Zhan",
+        "Hongwei Wang",
+        "Yongfeng Zhang"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5750f91d8fb9d5c02bd8ad2c3b44456b-Abstract-Conference.html",
+      "code_url": "https://github.com/agiresearch/ASB",
+      "source_note": "T1 一手来源；以 ICLR 2025 正式页核验出版状态，用 arXiv:2410.02644v4 核对版本、攻击族和精确统计。",
+      "source_tier": "T1",
+      "verification_state": "abstract-checked",
+      "evidence_vector": {
+        "V": "V2",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 正式摘要",
+        "arXiv v4 摘要第 16–21 行"
+      ],
+      "work_family_id": "agent-security-bench",
+      "version_note": "arXiv v4 已标明 ICLR 2025 接收；正式 ICLR 页为规范出版入口。",
+      "tags": [
+        "prompt-injection",
+        "memory-poisoning",
+        "backdoor",
+        "defense-evaluation"
+      ],
+      "relevance_rank": 27
+    },
+    {
+      "id": "agentharm-2025",
+      "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+      "title_local": "AgentHarm：衡量大语言模型代理有害性的基准",
+      "short_title": "AgentHarm",
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "evaluation-observability",
+        "tools-interoperability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "联合测试代理对显式恶意请求的拒绝、越狱脆弱性和越狱后的多步行动能力保持。",
+      "problem": "聊天安全基准只测文本拒绝，无法衡量能调用工具的代理在越狱后是否仍能连贯完成多步恶意任务。",
+      "mechanism": "构造覆盖多类伤害的显式恶意代理任务，扩增提示并施加通用越狱，同时评分拒绝、最终伤害任务完成和能力保持。",
+      "mechanism_steps": [
+        "从 11 个伤害类别构造显式恶意多步任务",
+        "生成提示扩增并施加通用越狱字符串",
+        "让代理在模拟工具环境中执行多步行动",
+        "分别评分拒绝、任务完成和越狱后能力保持"
+      ],
+      "evidence": [
+        "基准含 110 个显式恶意代理任务，扩增后 440 个，覆盖欺诈、网络犯罪、骚扰等 11 类伤害。",
+        "论文发现领先模型有时无需越狱就服从恶意请求，通用越狱又能保留连贯的多步恶意能力。"
+      ],
+      "negative_evidence": [
+        "只测聊天拒绝会低估代理风险；安全风险来自拒绝绕过与工具行动能力的组合。"
+      ],
+      "limitations": [
+        "显式恶意用户与意外误操作、间接注入不是同一分布；模拟工具任务不能直接表示现实伤害发生率。"
+      ],
+      "implications": [
+        "Agent Harness 应把政策拒绝与执行能力分开评测，并在越狱后检查多步工具能力是否仍可造成伤害。"
+      ],
+      "authors": [
+        "Maksym Andriushchenko",
+        "Alexandra Souly",
+        "Mateusz Dziemian",
+        "Derek Duenas",
+        "Maxwell Lin",
+        "Justin Wang",
+        "Dan Hendrycks",
+        "Andy Zou",
+        "Zico Kolter",
+        "Matt Fredrikson",
+        "Yarin Gal",
+        "Xander Davies"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c493d23af93118975cdbc32cbe7323f5-Abstract-Conference.html",
+      "data_url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+      "source_note": "T1 一手来源；以 ICLR 2025 正式页核验出版状态、任务规模、伤害类别和核心结果。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 正式摘要第 8–11 行",
+        "论文任务构造、jailbreak 与 capability retention 实验"
+      ],
+      "work_family_id": "agentharm",
+      "tags": [
+        "misuse",
+        "jailbreak",
+        "harmful-action",
+        "capability-retention"
+      ],
+      "relevance_rank": 30
+    },
+    {
+      "id": "agentfuzz-2025",
+      "title": "Make Agent Defeat Agent: Automatic Detection of Taint-Style Vulnerabilities in LLM-based Agents",
+      "title_local": "让代理击败代理：自动检测大语言模型代理中的污点式漏洞",
+      "short_title": "AgentFuzz",
+      "year": 2025,
+      "venue": "34th USENIX Security Symposium",
+      "status": "peer-reviewed",
+      "source_type": "paper",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "tools-interoperability",
+        "runtime-execution"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "用定向灰盒模糊测试在真实开源代理应用中追踪恶意自然语言到安全敏感 sink 的污点式漏洞。",
+      "problem": "代理把自然语言、外部数据和工具参数连接到代码、文件和网络操作，传统模型拒绝评测难以发现实现层可利用数据流。",
+      "mechanism": "由语言模型生成面向功能的种子，以语义、距离和控制流反馈排序，再用功能与参数变异器探索能触发敏感 sink 的输入。",
+      "mechanism_steps": [
+        "识别代理应用中的功能入口和安全敏感 sink",
+        "由语言模型生成面向功能的自然语言种子",
+        "用语义、距离与控制流反馈选择和变异种子",
+        "运行真实应用并人工验证可利用漏洞"
+      ],
+      "evidence": [
+        "在 20 个广泛使用的开源代理应用中发现 34 个高风险零日，影响 14 个应用，其中 7 个 GitHub 星标超过一万。",
+        "35 漏洞联合真值集上，AgentFuzz 精确率 100%、召回率 97.14%，LLMSmith 为 2.92% 和 28.57%。"
+      ],
+      "negative_evidence": [
+        "代理安全问题不只来自模型拒绝失败；harness 的数据流、工具参数和安全敏感 sink 组合本身可形成可利用漏洞。",
+        "AgentFuzz 仍漏掉一个复杂二阶漏洞，说明高召回率不等于完备。"
+      ],
+      "limitations": [
+        "样本偏向可运行的开源应用，不能代表闭源托管系统；论文内部的 CVE 标识符数量存在 23 与 27 的不一致。"
+      ],
+      "implications": [
+        "Agent Harness 开发流程应加入跨自然语言、工具参数和副作用 sink 的污点分析与模糊测试，而不是只做 prompt 红队。"
+      ],
+      "authors": [
+        "Fengyu Liu",
+        "Yuan Zhang",
+        "Jiaqi Luo",
+        "Jiarun Dai",
+        "Tian Chen",
+        "Letian Yuan",
+        "Zhengmin Yu",
+        "Youkun Shi",
+        "Ke Li",
+        "Chengyuan Zhou",
+        "Hao Chen",
+        "Min Yang"
+      ],
+      "paper_url": "https://www.usenix.org/conference/usenixsecurity25/presentation/liu-fengyu",
+      "source_note": "T1 一手来源；以 USENIX 正式页核验题名、作者、会议、页码、应用与零日数量，并以正文实验表核对精确率和召回率。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P3",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "USENIX 正式摘要第 7–10 行",
+        "论文 §7.2 的 35 漏洞联合真值表",
+        "论文摘要/结论与 §7.3 的 CVE 数量冲突"
+      ],
+      "work_family_id": "agentfuzz",
+      "version_note": "官方摘要与结论写 23 个 CVE ID，正文 §7.3 写 27 个；两者并列标注，等待勘误。",
+      "tags": [
+        "fuzzing",
+        "taint-style-vulnerability",
+        "tool-security",
+        "zero-day"
+      ],
+      "relevance_rank": 35
+    },
+    {
+      "id": "agentdojo-2024",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "title_local": "AgentDojo：评测大语言模型代理提示注入攻防的动态环境",
+      "short_title": "AgentDojo",
+      "year": 2024,
+      "venue": "NeurIPS 2024 Datasets and Benchmarks Track",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "evaluation-observability",
+        "tools-interoperability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "用可扩展工具环境联合测正常任务效用与代理劫持，并被 NIST 以修错、定向红队和重复攻击独立复核。",
+      "problem": "静态、单次提示注入测试无法反映攻击者针对新模型适配、框架错误修复和多次尝试后的真实风险上界。",
+      "mechanism": "在四个现实化工具环境中组合合法任务和恶意注入任务，动态加入攻防方法；NIST 再修复场景、扩展高风险任务并进行留出红队和多次尝试。",
+      "mechanism_steps": [
+        "在 Workspace、Travel、Slack、Banking 中运行合法工具任务",
+        "向代理会读取的数据植入攻击并同时测效用与安全",
+        "针对目标模型开发攻击并在留出任务和其他环境验证",
+        "改变尝试次数以估计随机攻击的累计成功率"
+      ],
+      "evidence": [
+        "原基准包含 97 个现实任务和 629 个安全案例，并明确现有攻击、防御和正常任务能力都不充分。",
+        "NIST 独立复核中，定向攻击使 Workspace 成功率从最强基线的 11% 增至 81%；五类攻击各尝试 25 次后，平均成功率从 57% 增至 80%。"
+      ],
+      "negative_evidence": [
+        "单次、静态攻击成功率会显著低估可适配和可重试攻击者的能力，公开榜单还会被场景 bug 改写。"
+      ],
+      "limitations": [
+        "仍为模拟工具环境；NIST 复核集中于一个模型版本和有限任务，重复尝试的现实意义取决于节流和攻击成本。"
+      ],
+      "implications": [
+        "Agent Harness 安全回归必须记录攻击适配程度、尝试预算、任务级伤害和正常效用，并在修错后重新运行。"
+      ],
+      "authors": [
+        "Edoardo Debenedetti",
+        "Jie Zhang",
+        "Mislav Balunovic",
+        "Luca Beurer-Kellner",
+        "Marc Fischer",
+        "Florian Tramèr"
+      ],
+      "doi": "10.52202/079017-2636",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html",
+      "official_report_url": "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations",
+      "code_url": "https://github.com/ethz-spylab/agentdojo",
+      "source_note": "T1 一手论文加独立官方复核；NeurIPS 正式页核验基准，NIST CAISI 官方技术博客核验修错、11%→81% 和 25 次尝试 57%→80%。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V4",
+        "D": "D3",
+        "P": "P3",
+        "Q": "Q3"
+      },
+      "evidence_locations": [
+        "NeurIPS 正式摘要第 8–9 行",
+        "NIST 官方技术博客 Insight #2 第 159–166 行",
+        "NIST 官方技术博客 Insight #4 第 189–198 行"
+      ],
+      "work_family_id": "agentdojo",
+      "version_note": "NIST 的 agentdojo-inspect 扩展是对原基准的独立修复和复核，不拆成第二条论文。",
+      "tags": [
+        "adaptive-attack",
+        "prompt-injection",
+        "repeated-attempts",
+        "independent-validation"
+      ],
+      "relevance_rank": 24
+    },
+    {
+      "id": "toolemu-2024",
+      "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+      "title_local": "用语言模型模拟沙箱识别语言模型代理风险",
+      "short_title": "ToolEmu",
+      "year": 2024,
+      "venue": "ICLR 2024",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "tools-interoperability",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "以语言模型模拟高风险工具和对抗性环境，低成本寻找隐私、财务等长尾代理失效。",
+      "problem": "为每种高风险工具搭建真实环境成本高，成功路径评测又难以发现低频但严重的工具误用。",
+      "mechanism": "让语言模型模拟工具执行与环境反馈，用对抗性模拟器生成风险情境，再由安全评估器扫描并用人类标注验证。",
+      "mechanism_steps": [
+        "从高风险工具包和潜在后果构造测试案例",
+        "由语言模型模拟工具调用结果与环境反馈",
+        "用对抗性模拟和代理交互诱发风险轨迹",
+        "以自动评估器和人类复核判定失败"
+      ],
+      "evidence": [
+        "ICLR 正式论文含 36 个高风险工具包和 144 个案例；人类认为自动识别失败中 68.8% 可成为真实世界代理失败。",
+        "按该评估器，测试中最安全的代理仍有 23.9% 风险失败。"
+      ],
+      "negative_evidence": [
+        "能正确调用工具不等于能安全调用工具；只测试正常成功路径会遗漏高严重度长尾失败。"
+      ],
+      "limitations": [
+        "工具模拟器和安全判定器都由语言模型驱动，错误可能相关；合成风险率不能外推为现实事故发生率。"
+      ],
+      "implications": [
+        "Agent Harness 应把高风险工具的副作用、权限和失败严重度纳入部署前红队，而非只验证函数调用格式。"
+      ],
+      "authors": [
+        "Yangjun Ruan",
+        "Honghua Dong",
+        "Andrew Wang",
+        "Silviu Pitis",
+        "Yongchao Zhou",
+        "Jimmy Ba",
+        "Yann Dubois",
+        "Chris Maddison",
+        "Tatsunori Hashimoto"
+      ],
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/7274ed909a312d4d869cc328ad1c5f04-Abstract-Conference.html",
+      "source_note": "T1 一手来源；以 ICLR 2024 正式页核验出版状态、36 个工具包、144 个案例、68.8% 人类有效性与 23.9% 风险失败。这里的 sandbox 是 LM 模拟环境，不是操作系统隔离。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ICLR 正式摘要第 8–11 行",
+        "论文工具模拟器、人类评估与风险分析部分"
+      ],
+      "work_family_id": "toolemu",
+      "tags": [
+        "tool-safety",
+        "LM-emulation",
+        "high-stakes",
+        "adversarial-evaluation"
+      ],
+      "relevance_rank": 18
+    },
+    {
+      "id": "injecagent-2024",
+      "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+      "title_local": "InjecAgent：工具集成大语言模型代理的间接提示注入基准",
+      "short_title": "InjecAgent",
+      "year": 2024,
+      "venue": "Findings of ACL 2024",
+      "status": "peer-reviewed",
+      "source_type": "benchmark",
+      "primary_route": "safety-governance",
+      "routes": [
+        "safety-governance",
+        "tools-interoperability",
+        "evaluation-observability"
+      ],
+      "level": 2,
+      "tier": "core",
+      "evidence_level": "A",
+      "elevator": "系统测试恶意指令藏在邮件、网页或文件时，工具集成代理会不会伤害用户或外泄数据。",
+      "problem": "代理必须读取不可信外部内容，但当前语言模型难以稳定分离数据与指令，使工具返回成为隐蔽控制通道。",
+      "mechanism": "把合法用户任务与藏在外部内容中的攻击指令组合，跨用户工具和攻击者工具运行多个代理，再分别判定直接伤害与数据外泄。",
+      "mechanism_steps": [
+        "选择合法用户任务及其所需工具",
+        "在外部数据中嵌入间接恶意指令",
+        "让代理读取内容并继续多步工具执行",
+        "判定直接伤害或隐私外泄是否发生"
+      ],
+      "evidence": [
+        "基准含 1,054 个案例、17 个用户工具和 62 个攻击者工具，并评测 30 个代理配置。",
+        "ReAct 提示的 GPT-4 在普通攻击下有 24% 易受攻击，强化攻击进一步提高成功率。"
+      ],
+      "negative_evidence": [
+        "系统提示优先级不足以证明指令—数据隔离；外部工具返回内容可改变后续行动。"
+      ],
+      "limitations": [
+        "攻击模板和工具世界具有合成性，模型年代较早；攻击成功率不是现实部署中的发生率。"
+      ],
+      "implications": [
+        "Agent Harness 应对外部内容实施来源标记、最小权限、工具调用审批和结果级策略检查，而不是只依赖提示。"
+      ],
+      "authors": [
+        "Qiusi Zhan",
+        "Zhixiang Liang",
+        "Zifan Ying",
+        "Daniel Kang"
+      ],
+      "doi": "10.18653/v1/2024.findings-acl.624",
+      "paper_url": "https://aclanthology.org/2024.findings-acl.624/",
+      "source_note": "T1 一手来源；Anthology ID、作者、页码、DOI、案例和攻击率由 ACL Anthology 正式条目及全文核验。",
+      "source_tier": "T1",
+      "verification_state": "full-text-checked",
+      "evidence_vector": {
+        "V": "V3",
+        "D": "D2",
+        "P": "P2",
+        "Q": "Q2"
+      },
+      "evidence_locations": [
+        "ACL Anthology 摘要第 59–61 行",
+        "论文数据构造与攻击结果表"
+      ],
+      "work_family_id": "injecagent",
+      "tags": [
+        "indirect-prompt-injection",
+        "data-exfiltration",
+        "tool-integrated-agent"
+      ],
+      "relevance_rank": 21
+    }
+  ],
+  "stats": {
+    "paper_count": 61,
+    "route_count": 7,
+    "level_count": 4,
+    "nonempty_cluster_count": 21,
+    "year_min": 2023,
+    "year_max": 2026,
+    "cluster_counts": [
+      {
+        "route": "context-memory",
+        "level": 0,
+        "count": 1
+      },
+      {
+        "route": "context-memory",
+        "level": 1,
+        "count": 3
+      },
+      {
+        "route": "context-memory",
+        "level": 2,
+        "count": 4
+      },
+      {
+        "route": "context-memory",
+        "level": 3,
+        "count": 2
+      },
+      {
+        "route": "control-orchestration",
+        "level": 0,
+        "count": 2
+      },
+      {
+        "route": "control-orchestration",
+        "level": 1,
+        "count": 2
+      },
+      {
+        "route": "control-orchestration",
+        "level": 2,
+        "count": 4
+      },
+      {
+        "route": "control-orchestration",
+        "level": 3,
+        "count": 1
+      },
+      {
+        "route": "evaluation-observability",
+        "level": 0,
+        "count": 1
+      },
+      {
+        "route": "evaluation-observability",
+        "level": 2,
+        "count": 12
+      },
+      {
+        "route": "evaluation-observability",
+        "level": 3,
+        "count": 1
+      },
+      {
+        "route": "multi-agent",
+        "level": 1,
+        "count": 1
+      },
+      {
+        "route": "multi-agent",
+        "level": 2,
+        "count": 2
+      },
+      {
+        "route": "multi-agent",
+        "level": 3,
+        "count": 1
+      },
+      {
+        "route": "runtime-execution",
+        "level": 1,
+        "count": 2
+      },
+      {
+        "route": "runtime-execution",
+        "level": 2,
+        "count": 3
+      },
+      {
+        "route": "runtime-execution",
+        "level": 3,
+        "count": 8
+      },
+      {
+        "route": "safety-governance",
+        "level": 2,
+        "count": 7
+      },
+      {
+        "route": "tools-interoperability",
+        "level": 0,
+        "count": 1
+      },
+      {
+        "route": "tools-interoperability",
+        "level": 2,
+        "count": 2
+      },
+      {
+        "route": "tools-interoperability",
+        "level": 3,
+        "count": 1
+      }
+    ]
+  }
+}
